@@ -2,43 +2,1186 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sistema Alvo Kids — Acesso da equipe</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Alvo Kids — Sistema da Equipe</title>
 <meta name="robots" content="noindex">
-<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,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">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-body{font-family:system-ui,sans-serif;background:#F5F0FA;color:#3A2B4D;display:grid;place-items:center;min-height:100vh;margin:0;padding:20px}
-.caixa{background:#fff;border-radius:26px;box-shadow:0 12px 34px rgba(94,56,131,.16);padding:38px 30px;text-align:center;max-width:430px}
-img{width:min(300px,80vw);margin:0 auto 14px;display:block}
-h1{font-size:1.35rem;color:#5E3883;margin:8px 0 6px}
-p{color:#7A6C92;margin:0 0 22px}
-a.btn{display:inline-block;background:#5E3883;color:#fff;text-decoration:none;font-weight:700;border-radius:999px;padding:14px 30px}
+:root{
+  --roxo:#5E3883; --roxo-escuro:#4A2A68; --roxo-texto:#3A2B4D; --suave:#7A6C92;
+  --fundo:#F5F0FA; --cartao:#FFFFFF; --borda:#EDE4F7;
+  --amarelo:#FEB800; --turquesa:#00B3B0; --coral:#FE4B56; --verde:#1F9D66;
+  --sombra:0 10px 28px rgba(94,56,131,.13);
+  --raio:20px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--fundo);color:var(--roxo-texto);
+  -webkit-font-smoothing:antialiased;padding-bottom:96px}
+h1,h2,h3,.baloo{font-family:'Baloo 2','Nunito',sans-serif}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:1rem;color:var(--roxo-texto);
+  background:#fff;border:2px solid var(--borda);border-radius:14px;padding:11px 13px;width:100%}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--roxo)}
+label{font-weight:800;font-size:.86rem;color:var(--suave);display:block;margin:12px 0 5px}
+.oculto{display:none!important}
+
+/* ---------- entrada / boas-vindas ---------- */
+#entrada{max-width:560px;margin:0 auto;padding:26px 18px 10px;text-align:center}
+#entrada .logo{width:min(240px,64vw);margin:6px auto 4px;display:block}
+#entrada h1{font-size:clamp(1.9rem,6vw,2.6rem);color:var(--roxo);margin:10px 0 4px;line-height:1.08}
+#entrada .sub{color:var(--suave);font-size:1.06rem;font-weight:600;margin:0 0 18px}
+.cartoes-cor{display:flex;gap:8px;justify-content:center;margin:14px 0 20px}
+.cartoes-cor span{width:16px;height:16px;border-radius:50%}
+.minis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:0 0 22px}
+.mini{background:var(--cartao);border-radius:16px;box-shadow:var(--sombra);padding:12px 6px;font-weight:800;font-size:.8rem;color:var(--roxo)}
+.mini i{font-style:normal;font-size:1.35rem;display:block;margin-bottom:4px}
+.btn{display:inline-block;border:none;border-radius:999px;padding:14px 26px;font-weight:900;
+  font-size:1.02rem;text-decoration:none;text-align:center}
+.btn-roxo{background:var(--roxo);color:#fff}
+.btn-amarelo{background:var(--amarelo);color:#4A2A68}
+.btn-turquesa{background:var(--turquesa);color:#fff}
+.btn-coral{background:var(--coral);color:#fff}
+.btn-linha{background:#fff;color:var(--roxo);border:2px solid var(--borda)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn-bloco{display:block;width:100%;margin:8px 0}
+.niveis{display:grid;gap:10px;margin:14px 0}
+.nivel{display:flex;align-items:center;gap:13px;background:var(--cartao);border:none;border-radius:18px;
+  box-shadow:var(--sombra);padding:15px 17px;text-align:left;width:100%}
+.nivel .bolha{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;flex:none}
+.nivel b{font-family:'Baloo 2',sans-serif;font-size:1.12rem;color:var(--roxo-texto);display:block}
+.nivel small{color:var(--suave);font-weight:700}
+.nivel.sem-senha{opacity:.45}
+.rodape-entrada{color:var(--suave);font-size:.85rem;font-weight:700;margin-top:20px}
+
+/* ---------- estrutura do app ---------- */
+#topo{position:sticky;top:0;z-index:30;background:rgba(245,240,250,.94);backdrop-filter:blur(6px);
+  border-bottom:2px solid var(--borda);padding:9px 14px;display:flex;align-items:center;gap:10px}
+#topo img{height:38px}
+#topo .quem{margin-left:auto;text-align:right;font-size:.8rem;color:var(--suave);font-weight:800;line-height:1.25}
+#topo .quem b{color:var(--roxo);font-size:.92rem}
+#sair{background:none;border:2px solid var(--borda);border-radius:999px;padding:7px 14px;font-weight:900;color:var(--roxo)}
+main{max-width:760px;margin:0 auto;padding:16px 14px}
+#abas{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:2px solid var(--borda);
+  display:flex;justify-content:space-around;padding:7px 2px calc(7px + env(safe-area-inset-bottom))}
+#abas button{background:none;border:none;font-weight:800;font-size:.72rem;color:var(--suave);
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:5px 8px;border-radius:14px;min-width:56px}
+#abas button i{font-style:normal;font-size:1.3rem}
+#abas button.ativa{color:var(--roxo);background:var(--fundo)}
+.cartao{background:var(--cartao);border-radius:var(--raio);box-shadow:var(--sombra);padding:17px;margin:0 0 14px}
+.cartao h2{margin:0 0 4px;color:var(--roxo);font-size:1.28rem}
+.cartao h3{margin:0 0 6px;color:var(--roxo);font-size:1.08rem}
+.cartao .desc{color:var(--suave);font-weight:600;margin:0 0 10px;font-size:.94rem}
+.linha{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.cresce{flex:1}
+.etiqueta{display:inline-block;border-radius:999px;padding:3px 11px;font-size:.76rem;font-weight:900}
+.et-roxo{background:#EFE7FA;color:var(--roxo)} .et-turquesa{background:#E2F7F6;color:#00706E}
+.et-amarelo{background:#FFF3D1;color:#8a6100} .et-coral{background:#FFE3E5;color:#B3232C}
+.et-verde{background:#E2F5EA;color:#14663F}
+.alerta{background:#FFE3E5;border:2px solid #ffb3b9;color:#8f1d26;border-radius:14px;padding:11px 13px;font-weight:800;margin:9px 0}
+.aviso{background:#FFF3D1;border:2px solid #ffe08a;color:#6d4d00;border-radius:14px;padding:11px 13px;font-weight:800;margin:9px 0}
+.nome-crianca{font-family:'Baloo 2',sans-serif;font-size:1.14rem;color:var(--roxo-texto)}
+.mut{color:var(--suave);font-weight:700;font-size:.88rem}
+.item{border:2px solid var(--borda);border-radius:16px;padding:12px 13px;margin:9px 0}
+.item .acoes{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}
+.btn-peq{border:none;border-radius:999px;padding:8px 15px;font-weight:900;font-size:.86rem}
+.busca{display:flex;gap:8px;margin:0 0 6px}
+.busca input{flex:1}
+select.filtro{width:auto;flex:none}
+details.material{border:2px dashed var(--borda);border-radius:14px;padding:10px 12px;margin-top:9px}
+details.material summary{font-weight:900;color:var(--roxo);cursor:pointer}
+details.material pre{white-space:pre-wrap;font-family:inherit;font-size:.95rem;margin:9px 0 3px}
+
+/* fila offline */
+#filaBar{position:sticky;top:57px;z-index:29;background:#FFF3D1;border-bottom:2px solid #ffe08a;
+  color:#6d4d00;font-weight:800;padding:9px 14px;font-size:.9rem;display:flex;gap:10px;align-items:center}
+#filaBar button{margin-left:auto;background:var(--amarelo);border:none;border-radius:999px;padding:7px 14px;font-weight:900;color:#4A2A68}
+
+/* modal */
+.fundo-modal{position:fixed;inset:0;background:rgba(58,43,77,.55);z-index:50;display:grid;place-items:end center;padding:0}
+.modal{background:#fff;width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px 26px}
+.modal h2{color:var(--roxo);margin:0 0 4px}
+@media(min-width:640px){.fundo-modal{place-items:center;padding:18px}.modal{border-radius:24px}}
+
+/* telão */
+#telao{position:fixed;inset:0;background:var(--roxo-escuro);color:#fff;z-index:60;padding:4vh 5vw;overflow:auto}
+#telao .relogio{font-family:'Baloo 2',sans-serif;font-size:clamp(3rem,10vw,6.5rem);text-align:center;line-height:1}
+#telao .data-t{font-size:clamp(1.1rem,3vw,1.7rem);text-align:center;color:#D9C8F2;font-weight:800}
+#telao .salas{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin:4vh 0}
+#telao .sala{background:rgba(255,255,255,.09);border-radius:22px;padding:20px;text-align:center}
+#telao .sala b{font-family:'Baloo 2',sans-serif;font-size:3.2rem;display:block;line-height:1}
+#telao .sala span{font-weight:800;color:#D9C8F2}
+#telao .prox{background:rgba(255,255,255,.09);border-radius:22px;padding:18px 22px;margin:12px 0;font-size:clamp(1.05rem,2.6vw,1.5rem);font-weight:800}
+#telao .prox b{color:var(--amarelo)}
+#sairTelao{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.14);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-weight:900}
+
+/* impressão: só a área de impressão */
+#impressao{display:none}
+@media print{
+  body>*{display:none!important}
+  body>#impressao{display:block!important;padding:0}
+  #impressao .etiqueta-print{border:2px solid #333;border-radius:14px;padding:16px;margin:0 0 14px;page-break-inside:avoid}
+  #impressao h1{font-size:1.3rem} #impressao .codigo{font-family:'Baloo 2',sans-serif;font-size:2rem;letter-spacing:.14em}
+  #impressao table{width:100%;border-collapse:collapse} #impressao td,#impressao th{border:1px solid #999;padding:6px 8px;text-align:left}
+}
 </style>
 </head>
 <body>
-<div class="caixa">
-  <img src="data:image/png;base64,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" alt="Alvo Kids">
-  <h1>Sistema da equipe</h1>
-  <p id="msg">Estamos ligando este acesso. Se você é da equipe, use por enquanto o link do sistema que o Pr. Anderson compartilhou.</p>
-  <a class="btn" id="ir" href="../" style="display:none">Entrar no sistema</a>
+
+<!-- ======================= IMPRESSÃO ======================= -->
+<div id="impressao"></div>
+
+<!-- ======================= ENTRADA ======================= -->
+<section id="entrada">
+  <img class="logo" id="logoEntrada" alt="Alvo Kids">
+  <h1>Que alegria te ver aqui!</h1>
+  <p class="sub">Este é o cantinho da equipe do <b>Alvo Kids</b> — Ministério Infantil da AD Alvorada. Aqui a gente cuida das crianças, das escalas e das aulas com muito amor.</p>
+  <div class="cartoes-cor"><span style="background:var(--amarelo)"></span><span style="background:var(--turquesa)"></span><span style="background:var(--roxo)"></span><span style="background:var(--coral)"></span></div>
+  <div class="minis">
+    <div class="mini"><i>🛡️</i>Check-in seguro</div>
+    <div class="mini"><i>📅</i>Escalas da equipe</div>
+    <div class="mini"><i>💛</i>Mentoria e inclusão</div>
+  </div>
+
+  <div id="blocoPais" class="oculto">
+    <h2 class="baloo" style="color:var(--roxo)">Área dos Pais</h2>
+    <p class="desc" style="color:var(--suave);font-weight:600">Use o <b>código do recibo</b> que você recebeu na entrada e o <b>primeiro nome</b> da criança.</p>
+    <label>Código do recibo</label>
+    <input id="paisCodigo" maxlength="6" style="text-transform:uppercase;text-align:center;font-size:1.3rem;letter-spacing:.2em" placeholder="••••">
+    <label>Primeiro nome da criança</label>
+    <input id="paisNome" placeholder="Ex.: Maria">
+    <button class="btn btn-turquesa btn-bloco" id="paisConsultar">Ver minha criança</button>
+    <div id="paisResultado"></div>
+    <button class="btn btn-linha btn-bloco" data-voltar-entrada>Voltar</button>
+  </div>
+
+  <div id="blocoCadastro" class="oculto">
+    <h2 class="baloo" style="color:var(--roxo)">Quero me cadastrar</h2>
+    <p class="desc" style="color:var(--suave);font-weight:600">Preencha seus dados. O cadastro chega pra coordenação aprovar — depois você entra com a senha do seu nível.</p>
+    <label>Seu nome completo</label>
+    <input id="cadNome" placeholder="Nome e sobrenome">
+    <label>Função que você exerce (ou quer exercer)</label>
+    <select id="cadFuncao">
+      <option value="equipe">Equipe</option>
+      <option value="professor">Professor(a)</option>
+      <option value="mentora">Mentora</option>
+      <option value="coordenacao">Coordenação</option>
+      <option value="pastor">Pastor(a)</option>
+    </select>
+    <label>Turma (se for professor(a))</label>
+    <select id="cadTurma"><option value="">—</option></select>
+    <label>Seu WhatsApp (com DDD)</label>
+    <input id="cadFone" inputmode="tel" placeholder="(33) 99999-9999">
+    <label>Quer contar algo? (opcional)</label>
+    <textarea id="cadObs" rows="2"></textarea>
+    <div id="cadCodigoBox">
+      <label>Código do convite</label>
+      <input id="cadCodigo" style="text-transform:uppercase" placeholder="Código que a coordenação te passou">
+    </div>
+    <button class="btn btn-amarelo btn-bloco" id="cadEnviar">Enviar meu cadastro</button>
+    <div id="cadRetorno"></div>
+    <button class="btn btn-linha btn-bloco" data-voltar-entrada>Voltar</button>
+  </div>
+
+  <div id="blocoNiveis">
+    <button class="btn btn-roxo btn-bloco" id="mostrarNiveis" style="font-size:1.15rem;padding:17px">Sou da equipe!</button>
+    <div id="niveis" class="niveis oculto"></div>
+    <button class="btn btn-linha btn-bloco" id="irPais">👨‍👩‍👧 Sou pai/mãe — acompanhar minha criança</button>
+    <button class="btn btn-linha btn-bloco" id="irCadastro">✏️ Quero me cadastrar na equipe</button>
+    <p class="rodape-entrada">“Ensina a criança no caminho em que deve andar...” — Provérbios 22:6</p>
+  </div>
+</section>
+
+<!-- ======================= APP ======================= -->
+<div id="app" class="oculto">
+  <div id="topo">
+    <img id="logoTopo" alt="Alvo Kids">
+    <div class="quem"><b id="quemNivel"></b><br><span id="quemTurma"></span></div>
+    <button id="sair">Sair</button>
+  </div>
+  <div id="filaBar" class="oculto"><span id="filaTexto"></span><button id="filaEnviar">Enviar agora</button></div>
+  <main id="conteudo"></main>
+  <nav id="abas">
+    <button data-aba="inicio" class="ativa"><i>🏠</i>Início</button>
+    <button data-aba="criancas"><i>🧒</i>Crianças</button>
+    <button data-aba="escalas"><i>📅</i>Escalas</button>
+    <button data-aba="equipe"><i>🤝</i>Equipe</button>
+    <button data-aba="planejar"><i>🎨</i>Planejar</button>
+    <button data-aba="mentoria"><i>💛</i>Mentoria</button>
+  </nav>
 </div>
+
+<!-- ======================= TELÃO ======================= -->
+<div id="telao" class="oculto">
+  <button id="sairTelao">Sair do telão</button>
+  <div class="relogio" id="telaoRelogio">--:--</div>
+  <div class="data-t" id="telaoData"></div>
+  <div class="salas" id="telaoSalas"></div>
+  <div id="telaoProx"></div>
+</div>
+
+<div id="modalRaiz"></div>
+
 <script>
+"use strict";
 /* ============================================================
-   LIGAR O SISTEMA: quando o Anderson publicar o link do sistema
-   (botão Compartilhar dentro do aplicativo Alvo Kids), cole o
-   endereço entre as aspas da linha abaixo, no lugar do texto
-   __LINK_DO_SISTEMA_ALVO_KIDS__ — e só. Esta página passa a
-   levar a equipe direto ao sistema (e ao cadastro, quando o
-   endereço vier com ?cadastro=1).
+   ALVO KIDS — VERSÃO EXTERNA (fora do Muse)
+   Mesma tela, outra casa: a nuvem é o Apps Script da planilha
+   "Alvo Kids — Sistema" (apps-script.js deste projeto).
+   >>> NUVEM LIGADA em 22/12/2026 (URL /exec abaixo). <<<
    ============================================================ */
-var SISTEMA_URL = "https://muse.ai/s/ministerio-kids-op7axoxjxpxu6js/FSqr3852PAJOZ3H_DKyxNmX6apyNquHiC7wvfZmvLl8";
-if (SISTEMA_URL.indexOf("http") === 0) {
-  var destino = SISTEMA_URL + (location.search.indexOf("cadastro") > -1 ? "#cadastro" : "");
-  document.getElementById("msg").textContent = "Levando você ao sistema da equipe…";
-  var b = document.getElementById("ir");
-  b.href = destino; b.style.display = "inline-block";
-  location.replace(destino);
+var NUVEM = "https://script.google.com/macros/s/AKfycbyRm95GcRkYegZz969FYkkT1OLVCV0bUroSWLuxRAtgETkhC57sra50n1fjv0YHBKLy_Q/exec";
+var LOGO = "data:image/png;base64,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";
+
+var ROTULO = { pastor:"Pastor(a)", coordenacao:"Coordenação", equipe:"Equipe", mentora:"Mentora", professor:"Professor(a)" };
+var COR_NIVEL = { pastor:"#5E3883", coordenacao:"#00B3B0", equipe:"#FEB800", mentora:"#FE4B56", professor:"#7A4CA8" };
+var ICONE_NIVEL = { pastor:"✝️", coordenacao:"🧭", equipe:"🤝", mentora:"💛", professor:"🎨" };
+
+var estado = { auth:null, dados:null, niveis:{}, turmas:[], aba:"inicio" };
+
+/* ---------- utilidades ---------- */
+function $(s){ return document.querySelector(s); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+function hojeStr(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+function somarDias(str,n){ var d=new Date(str+"T12:00:00"); d.setDate(d.getDate()+n); return hojeStr(d); }
+function dataBR(str){ if(!str) return ""; var p=String(str).slice(0,10).split("-"); return p.length===3? p[2]+"/"+p[1]+"/"+p[0] : str; }
+function horaBR(iso){ if(!iso) return ""; var d=new Date(iso); if(isNaN(d)) return ""; return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
+function idade(nasc,ref){ if(!nasc) return null; var a=new Date(nasc+"T12:00:00"), b=new Date((ref||hojeStr())+"T12:00:00"); var i=b.getFullYear()-a.getFullYear(); if(b.getMonth()<a.getMonth()||(b.getMonth()===a.getMonth()&&b.getDate()<a.getDate())) i--; return i; }
+function soDigitos(s){ return String(s||"").replace(/\D/g,""); }
+function norm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim(); }
+function foneReal(v){ return v && String(v).indexOf("•")<0 && soDigitos(v).length>=10; }
+function idNovo(p){ return p+"-"+Date.now().toString(36)+Math.random().toString(36).slice(2,8); }
+function jsonArr(v){ try{ var a=JSON.parse(v||"[]"); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+function toast(msg){ var t=document.createElement("div"); t.textContent=msg;
+  t.style.cssText="position:fixed;left:50%;transform:translateX(-50%);bottom:110px;z-index:80;background:#3A2B4D;color:#fff;font-weight:800;padding:12px 20px;border-radius:999px;box-shadow:0 10px 28px rgba(0,0,0,.3);max-width:92vw;text-align:center";
+  document.body.appendChild(t); setTimeout(function(){ t.remove(); },3400); }
+
+/* ---------- falar com a nuvem ---------- */
+function postNuvem(corpo, prazoMs){
+  return fetch(NUVEM,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(corpo)})
+    .then(function(r){ return r.json(); });
 }
+function getNuvem(){ return fetch(NUVEM,{cache:"no-store"}).then(function(r){ return r.json(); }); }
+
+/* ---------- fila offline ----------
+   Se a internet cair no meio do culto, o lançamento fica
+   guardado NESTE aparelho e sobe sozinho quando voltar.
+   Honesto: o que está na fila só existe neste aparelho até
+   sincronizar — a barra no topo avisa quantos faltam. */
+function filaLer(){ try{ return JSON.parse(localStorage.getItem("akext-fila")||"[]"); }catch(e){ return []; } }
+function filaGravar(f){ try{ localStorage.setItem("akext-fila",JSON.stringify(f)); }catch(e){} filaBar(); }
+function filaBar(){
+  var f=filaLer(), bar=$("#filaBar");
+  if(!estado.auth){ bar.classList.add("oculto"); return; }
+  if(f.length){ bar.classList.remove("oculto");
+    $("#filaTexto").textContent="📴 Sem conexão: "+f.length+" lançamento(s) guardado(s) neste aparelho, esperando a internet voltar.";
+  } else bar.classList.add("oculto");
+}
+function enfileirar(op){ var f=filaLer(); f.push(op); filaGravar(f); toast("Sem internet agora — guardado neste aparelho e envia sozinho quando voltar."); }
+function enviarFila(){
+  var f=filaLer(); if(!f.length) return;
+  var op=f[0];
+  postNuvem(op.corpo).then(function(r){
+    if(r && r.ok){ f.shift(); filaGravar(f); enviarFila(); if(!f.length) recarregar(); }
+    else filaGravar(f);
+  }).catch(function(){ filaBar(); });
+}
+/* Chamada autenticada com fila: se a REDE falhar, guarda;
+   se a nuvem responder erro, devolve o erro pra tela. */
+function chamar(corpo, opFila){
+  corpo.auth = estado.auth;
+  return postNuvem(corpo).then(function(r){
+    if(!r) throw new Error("rede");
+    if(!r.ok && r.motivo==="senha"){ sair(true); throw new Error(r.erro||"Sessão encerrada."); }
+    return r;
+  }).catch(function(e){
+    if(opFila){ enfileirar({corpo:corpo}); return { ok:true, naFila:true }; }
+    throw e;
+  });
+}
+
+/* ---------- sessão e cache do aparelho ----------
+   O aparelho que já entrou abre na hora com a cópia dele e a
+   nuvem atualiza por trás (modelo da APEM). A cópia é do nível
+   que entrou; trocar de nível apaga a cópia anterior. */
+function sessaoSalvar(){ try{ localStorage.setItem("akext-auth",JSON.stringify(estado.auth)); }catch(e){} }
+function sessaoLer(){ try{ return JSON.parse(localStorage.getItem("akext-auth")||"null"); }catch(e){ return null; } }
+function cacheSalvar(){
+  if(!estado.dados||!estado.auth) return;
+  try{ localStorage.setItem("akext-cache",JSON.stringify({ dono:estado.auth.nivel+"|"+(estado.auth.turma||""), quando:Date.now(), dados:estado.dados })); }catch(e){}
+}
+function cacheLer(){
+  try{ var c=JSON.parse(localStorage.getItem("akext-cache")||"null");
+    if(c && estado.auth && c.dono===estado.auth.nivel+"|"+(estado.auth.turma||"") && Date.now()-c.quando<7*24*3600*1000) return c.dados;
+  }catch(e){}
+  return null;
+}
+function sair(silencioso){
+  estado.auth=null; estado.dados=null;
+  try{ localStorage.removeItem("akext-auth"); localStorage.removeItem("akext-cache"); }catch(e){}
+  $("#app").classList.add("oculto"); $("#entrada").classList.remove("oculto");
+  if(!silencioso) toast("Você saiu. Até logo!");
+  montarNiveis();
+}
+
+/* ---------- entrada: pais e cadastro ---------- */
+function mostrarBloco(id){
+  ["#blocoNiveis","#blocoPais","#blocoCadastro"].forEach(function(s){ $(s).classList.add("oculto"); });
+  $(id).classList.remove("oculto");
+}
+document.querySelectorAll("[data-voltar-entrada]").forEach(function(b){
+  b.addEventListener("click",function(){ mostrarBloco("#blocoNiveis"); });
+});
+$("#irPais").addEventListener("click",function(){ mostrarBloco("#blocoPais"); });
+$("#irCadastro").addEventListener("click",function(){ mostrarBloco("#blocoCadastro"); });
+
+$("#paisConsultar").addEventListener("click",function(){
+  var codigo=$("#paisCodigo").value.trim().toUpperCase(), nome=$("#paisNome").value.trim();
+  var caixa=$("#paisResultado");
+  if(!codigo||!nome){ caixa.innerHTML='<div class="alerta">Preencha o código do recibo e o primeiro nome da criança.</div>'; return; }
+  caixa.innerHTML='<p class="mut">Procurando...</p>';
+  postNuvem({acao:"pais-consulta",codigo:codigo,nome:nome}).then(function(r){
+    if(r && r.achou){
+      caixa.innerHTML='<div class="cartao" style="margin-top:12px;text-align:left"><h3>🧒 '+esc(r.primeiroNome)+'</h3>'+
+        '<p class="desc">Turma: <b>'+esc(r.turma)+'</b> · '+esc(r.culto)+'</p>'+
+        (r.naSala
+          ? '<p style="font-weight:900;color:var(--verde);font-size:1.1rem">Está na sala desde '+horaBR(r.entrada)+' 💛</p>'
+          : '<p style="font-weight:900;color:var(--roxo);font-size:1.1rem">Já foi entregue às '+horaBR(r.saida)+'.</p>')+'</div>';
+    } else if(r && r.travado){
+      caixa.innerHTML='<div class="alerta">Muitas tentativas com este código. Aguarde alguns minutos e confira o recibo.</div>';
+    } else {
+      caixa.innerHTML='<div class="alerta">Não encontramos. Confira o código do recibo e o primeiro nome da criança.</div>';
+    }
+  }).catch(function(){ caixa.innerHTML='<div class="alerta">Sem conexão agora. Tente de novo em instantes.</div>'; });
+});
+
+$("#cadEnviar").addEventListener("click",function(){
+  var corpo={ acao:"solicitacao-enviar",
+    nome:$("#cadNome").value.trim(), funcao:$("#cadFuncao").value, turma:$("#cadTurma").value,
+    whatsapp:$("#cadFone").value, obs:$("#cadObs").value.trim(), codigo:$("#cadCodigo").value.trim().toUpperCase() };
+  var caixa=$("#cadRetorno");
+  if(!corpo.nome||!corpo.whatsapp){ caixa.innerHTML='<div class="alerta">Preencha seu nome e seu WhatsApp.</div>'; return; }
+  caixa.innerHTML='<p class="mut">Enviando...</p>';
+  postNuvem(corpo).then(function(r){
+    if(r && r.ok){
+      caixa.innerHTML='<div class="aviso">Cadastro recebido! 💛 Ele fica aguardando a aprovação da coordenação. Quando for aprovado, você entra com a senha do seu nível.</div>';
+      $("#cadNome").value=""; $("#cadFone").value=""; $("#cadObs").value="";
+    } else caixa.innerHTML='<div class="alerta">'+esc((r&&r.erro)||"Não foi desta vez. Tente de novo.")+'</div>';
+  }).catch(function(){
+    enfileirarCadastro(corpo);
+    caixa.innerHTML='<div class="aviso">Sem internet agora — seu cadastro ficou guardado neste aparelho e será enviado quando a conexão voltar.</div>';
+  });
+});
+function enfileirarCadastro(corpo){ enfileirar({corpo:corpo}); }
+
+/* ---------- entrada da equipe ---------- */
+function montarNiveis(){
+  var caixa=$("#niveis");
+  caixa.innerHTML=Object.keys(ROTULO).map(function(n){
+    var tem=estado.niveis[n];
+    return '<button class="nivel'+(tem?"":" sem-senha")+'" data-nivel="'+n+'" '+(tem?"":"disabled")+'>'+
+      '<span class="bolha" style="background:'+COR_NIVEL[n]+'22">'+ICONE_NIVEL[n]+'</span>'+
+      '<span><b>'+ROTULO[n]+'</b><small>'+(tem?"Toque e digite a senha do nível":"Senha ainda não definida pelo pastor")+'</small></span></button>';
+  }).join("");
+  caixa.querySelectorAll("[data-nivel]").forEach(function(b){
+    b.addEventListener("click",function(){ abrirLogin(b.getAttribute("data-nivel")); });
+  });
+}
+$("#mostrarNiveis").addEventListener("click",function(){ $("#niveis").classList.toggle("oculto"); });
+
+function abrirLogin(nivel){
+  var turmaHtml = nivel==="professor"
+    ? '<label>Qual é a sua turma?</label><select id="loginTurma">'+estado.turmas.map(function(t){ return '<option>'+esc(t)+'</option>'; }).join("")+'</select>'
+    : "";
+  abrirModal('<h2>'+ICONE_NIVEL[nivel]+' '+ROTULO[nivel]+'</h2>'+
+    '<p class="desc" style="color:var(--suave);font-weight:600">Digite a senha deste nível. Ela vale por 30 dias neste aparelho.</p>'+
+    turmaHtml+
+    '<label>Senha do nível</label><input id="loginSenha" type="password" autocomplete="current-password" placeholder="••••••">'+
+    '<div id="loginErro"></div>'+
+    '<button class="btn btn-roxo btn-bloco" id="loginEntrar">Entrar</button>'+
+    '<button class="btn btn-linha btn-bloco" data-fechar>Cancelar</button>');
+  $("#loginEntrar").addEventListener("click",function(){
+    var auth={ nivel:nivel, senha:$("#loginSenha").value, turma: nivel==="professor"? $("#loginTurma").value : "" };
+    if(!auth.senha){ $("#loginErro").innerHTML='<div class="alerta">Digite a senha.</div>'; return; }
+    $("#loginEntrar").disabled=true; $("#loginEntrar").textContent="Entrando... (a nuvem demora uns segundos)";
+    estado.auth=auth;
+    postNuvem({acao:"entrar", auth:auth}).then(function(r){
+      if(!r.ok){ estado.auth=null; $("#loginErro").innerHTML='<div class="alerta">'+esc(r.erro||"Senha incorreta.")+'</div>'; $("#loginEntrar").disabled=false; $("#loginEntrar").textContent="Entrar"; return; }
+      estado.dados=r; sessaoSalvar(); cacheSalvar(); fecharModal(); entrarNoApp();
+    }).catch(function(e){
+      estado.auth=null;
+      $("#loginErro").innerHTML='<div class="alerta">Sem conexão com a nuvem agora. Confira a internet e tente de novo.</div>';
+      $("#loginEntrar").disabled=false; $("#loginEntrar").textContent="Entrar";
+    });
+  });
+}
+
+function entrarNoApp(){
+  $("#entrada").classList.add("oculto"); $("#app").classList.remove("oculto");
+  $("#quemNivel").textContent=ROTULO[estado.auth.nivel];
+  $("#quemTurma").textContent=estado.auth.turma? "Turma: "+estado.auth.turma : "Alvo Kids";
+  filaBar(); irPara(estado.aba||"inicio");
+}
+$("#sair").addEventListener("click",function(){
+  if(filaLer().length && !confirm("Tem lançamento guardado neste aparelho que ainda não subiu pra nuvem. Sair mesmo assim? Ele fica guardado e sobe na próxima entrada.")) return;
+  sair(false);
+});
+$("#filaEnviar").addEventListener("click",enviarFila);
+window.addEventListener("online",enviarFila);
+setInterval(function(){ if(estado.auth) enviarFila(); },30000);
+
+function recarregar(){
+  if(!estado.auth) return Promise.resolve();
+  return chamar({acao:"dados-ler"},null).then(function(r){
+    if(r && r.ok){ estado.dados=r; cacheSalvar(); render(); }
+  }).catch(function(){ /* mantém a cópia do aparelho */ });
+}
+
+/* ---------- modal ---------- */
+function abrirModal(html){
+  $("#modalRaiz").innerHTML='<div class="fundo-modal"><div class="modal">'+html+'</div></div>';
+  $("#modalRaiz").querySelectorAll("[data-fechar]").forEach(function(b){ b.addEventListener("click",fecharModal); });
+}
+function fecharModal(){ $("#modalRaiz").innerHTML=""; }
+
+/* ---------- navegação ---------- */
+document.querySelectorAll("#abas button").forEach(function(b){
+  b.addEventListener("click",function(){ irPara(b.getAttribute("data-aba")); });
+});
+function irPara(aba){
+  estado.aba=aba;
+  document.querySelectorAll("#abas button").forEach(function(b){ b.classList.toggle("ativa",b.getAttribute("data-aba")===aba); });
+  render();
+}
+function render(){
+  if(!estado.dados) return;
+  var fn={ inicio:telaInicio, criancas:telaCriancas, escalas:telaEscalas, equipe:telaEquipe, planejar:telaPlanejar, mentoria:telaMentoria }[estado.aba];
+  if(fn) fn();
+  window.scrollTo(0,0);
+}
+
+/* ---------- gravar coleções (com fila) ---------- */
+function salvarColecao(nome, registros, depois){
+  var dados={}; dados[nome]=registros;
+  chamar({acao:"gravar",dados:dados},{fila:true}).then(function(r){
+    if(r && r.ok){
+      if(r.naFila){ aplicarLocal(nome,registros); toast("Guardado neste aparelho — sobe quando a internet voltar."); }
+      else toast("Salvo! 💛");
+      if(depois) depois();
+      if(!r.naFila) recarregar(); else render();
+    } else toast((r&&r.erro)||"A nuvem recusou. Confira e tente de novo.");
+  });
+}
+function aplicarLocal(nome, registros){
+  if(!estado.dados) return;
+  var mapa={}; (estado.dados[nome]||[]).forEach(function(x){ mapa[x.id]=x; });
+  registros.forEach(function(x){ mapa[x.id]=x; });
+  estado.dados[nome]=Object.keys(mapa).map(function(k){ return mapa[k]; });
+  cacheSalvar();
+}
+function excluirRegistro(colecao, id, depois){
+  if(!confirm("Excluir este registro? Ele some das listas, mas fica marcado na planilha (dá pra recuperar falando com o pastor).")) return;
+  chamar({acao:"gravar",dados:{delecoes:[{colecao:colecao,alvo:id}]}},{fila:true}).then(function(r){
+    if(r && r.ok){
+      if(estado.dados && estado.dados[colecao]) estado.dados[colecao]=estado.dados[colecao].filter(function(x){ return String(x.id)!==String(id); });
+      cacheSalvar(); toast("Excluído.");
+      if(depois) depois(); render();
+    } else toast((r&&r.erro)||"Não deu pra excluir.");
+  });
+}
+function gestao(){ return estado.auth && (estado.auth.nivel==="pastor"||estado.auth.nivel==="coordenacao"); }
+function podeEditar(colecao){
+  var mapa={ pastor:["equipe","criancas","escalas","planos","mentoria"], coordenacao:["equipe","criancas","escalas","planos","mentoria"], equipe:["criancas"], mentora:["mentoria"], professor:[] };
+  return (mapa[estado.auth.nivel]||[]).indexOf(colecao)>=0;
+}
+function waLink(fone, texto){ return "https://wa.me/55"+soDigitos(fone)+"?text="+encodeURIComponent(texto); }
+</script>
+
+<script>
+"use strict";
+/* ================= INÍCIO ================= */
+function aniversariantes(dias){
+  var hoje=hojeStr(), fim=somarDias(hoje,dias), saida=[];
+  (estado.dados.criancas||[]).forEach(function(c){
+    if(!c.nascimento) return;
+    var md=c.nascimento.slice(5);
+    for(var i=0;i<=dias;i++){
+      var d=somarDias(hoje,i);
+      if(d.slice(5)===md){ saida.push({c:c,quando:d,idade:idade(c.nascimento,d)}); break; }
+    }
+  });
+  return saida.sort(function(a,b){ return a.quando<b.quando?-1:1; });
+}
+function checkinsHoje(){ var h=hojeStr(); return (estado.dados.checkins||[]).filter(function(k){ return k.data===h; }); }
+function abertasHoje(){ return checkinsHoje().filter(function(k){ return !k.saida; }); }
+function criancaPorId(id){ var a=null; (estado.dados.criancas||[]).forEach(function(c){ if(String(c.id)===String(id)) a=c; }); return a; }
+function visitanteQueVolta(){
+  var hoje=hojeStr(), visitas={};
+  (estado.dados.checkins||[]).forEach(function(k){
+    if(k.data<hoje){ (visitas[k.criancaId]=visitas[k.criancaId]||{}); visitas[k.criancaId][k.data]=true; }
+  });
+  return (estado.dados.criancas||[]).filter(function(c){
+    return c.visitante==="sim" && visitas[c.id] && Object.keys(visitas[c.id]).length>=1;
+  }).map(function(c){ return { c:c, vezes:Object.keys(visitas[c.id]).length }; });
+}
+
+function telaInicio(){
+  var d=estado.dados, hoje=hojeStr();
+  var aniv=aniversariantes(7), abertas=abertasHoje(), volta=visitanteQueVolta();
+  var semana=(d.escalas||[]).filter(function(e){ return e.data>=hoje && e.data<=somarDias(hoje,6); })
+    .sort(function(a,b){ return a.data<b.data?-1:1; });
+  var salas={}; abertas.forEach(function(k){ var c=criancaPorId(k.criancaId); if(c) salas[c.turma]=(salas[c.turma]||0)+1; });
+
+  var html='<div class="cartao"><h2>Olá, '+esc(ROTULO[estado.auth.nivel])+'! 👋</h2>'+
+    '<p class="desc">Hoje é '+dataBR(hoje)+'. Que o Senhor abençoe o nosso cuidado com cada criança.</p>'+
+    '<div class="linha"><button class="btn btn-turquesa" id="iniTelao">📺 Modo telão da recepção</button>'+
+    '<button class="btn btn-linha" id="iniAtualizar">↻ Atualizar dados</button></div></div>';
+
+  html+='<div class="cartao"><h3>🏫 Salas agora</h3>';
+  if(!abertas.length) html+='<p class="desc">Nenhuma criança na sala neste momento.</p>';
+  else html+='<div class="linha">'+Object.keys(salas).map(function(t){
+    return '<span class="etiqueta et-roxo" style="font-size:.95rem;padding:8px 14px">'+esc(t)+': '+salas[t]+'</span>'; }).join("")+'</div>';
+  html+='</div>';
+
+  if(aniv.length){
+    html+='<div class="cartao"><h3>🎂 Aniversariantes da semana</h3>'+aniv.map(function(a){
+      return '<div class="item"><span class="nome-crianca">'+esc(a.c.nome)+'</span> '+
+        (a.quando===hoje? '<span class="etiqueta et-coral">É hoje! 🎉</span>' : '<span class="etiqueta et-amarelo">'+dataBR(a.quando)+'</span>')+
+        '<div class="mut">'+esc(a.c.turma)+(a.idade!=null? ' · faz '+a.idade+' anos' : '')+'</div></div>';
+    }).join("")+'</div>';
+  }
+
+  if(volta.length){
+    html+='<div class="cartao"><h3>💛 Acolher quem já visitou</h3><p class="desc">Visitante que voltou é presente de Deus — receba pelo nome!</p>'+
+      volta.map(function(v){ return '<div class="item"><span class="nome-crianca">'+esc(v.c.nome)+'</span> <span class="etiqueta et-turquesa">já veio '+v.vezes+'x</span><div class="mut">'+esc(v.c.turma)+'</div></div>'; }).join("")+'</div>';
+  }
+
+  html+='<div class="cartao"><h3>📅 Mural da semana</h3>';
+  if(!semana.length) html+='<p class="desc">Nenhuma escala nos próximos 7 dias. Monte na aba Escalas.</p>';
+  semana.forEach(function(e){
+    var linhas=jsonArr(e.linhas);
+    html+='<div class="item"><b>'+dataBR(e.data)+' · '+esc(e.culto)+'</b>'+
+      (linhas.length? linhas.map(function(l,i){
+        return '<div class="linha" style="margin-top:5px"><span class="cresce">'+esc(l.funcao)+' — <b>'+esc(l.nome)+'</b></span>'+
+          (l.confirmado? '<span class="etiqueta et-verde">Confirmou ✓</span>'
+                       : '<span class="etiqueta et-amarelo">A confirmar</span>')+
+          '<button class="btn-peq btn-linha" data-confirma="'+e.id+'|'+i+'|'+(l.confirmado?"":"sim")+'">'+(l.confirmado?"Desmarcar":"Confirmar")+'</button></div>';
+      }).join("") : '<div class="mut">Sem ninguém escalado ainda.</div>')+'</div>';
+  });
+  html+='</div>';
+
+  if(estado.auth.nivel==="pastor"){
+    html+='<div class="cartao"><h3>🔑 Acesso da equipe</h3><p class="desc">Só você define as senhas dos níveis. Nível sem senha não aparece na tela de entrada. Trocar a senha encerra o acesso de quem tinha a antiga.</p>'+
+      Object.keys(ROTULO).map(function(n){
+        return '<div class="linha" style="margin:7px 0"><span class="cresce"><b>'+ROTULO[n]+'</b> '+(d.niveisConfigurados[n]? '<span class="etiqueta et-verde">senha definida</span>' : '<span class="etiqueta et-coral">sem senha</span>')+'</span>'+
+          '<button class="btn-peq btn-roxo" data-senha="'+n+'">Definir senha</button></div>';
+      }).join("")+'</div>';
+  }
+  $("#conteudo").innerHTML=html;
+
+  $("#iniTelao").addEventListener("click",abrirTelao);
+  $("#iniAtualizar").addEventListener("click",function(){ toast("Atualizando..."); recarregar(); });
+  document.querySelectorAll("[data-confirma]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var p=b.getAttribute("data-confirma").split("|");
+      chamar({acao:"escala-confirmar",escalaId:p[0],indice:Number(p[1]),confirmado:p[2]==="sim"},{fila:false})
+        .then(function(r){ if(r.ok){ toast(r.naFila?"Guardado neste aparelho.":"Presença atualizada!"); recarregar(); } else toast(r.erro||"Não deu."); })
+        .catch(function(){ toast("Sem conexão agora."); });
+    });
+  });
+  document.querySelectorAll("[data-senha]").forEach(function(b){
+    b.addEventListener("click",function(){ definirSenha(b.getAttribute("data-senha")); });
+  });
+}
+function definirSenha(nivel){
+  abrirModal('<h2>🔑 Senha — '+ROTULO[nivel]+'</h2>'+
+    '<p class="desc" style="color:var(--suave);font-weight:600">Escolha a senha deste nível e passe pessoalmente pra quem é do nível. Mínimo de 4 caracteres.</p>'+
+    '<label>Nova senha</label><input id="nsValor" type="text" autocomplete="off">'+
+    '<div id="nsErro"></div>'+
+    '<button class="btn btn-roxo btn-bloco" id="nsSalvar">Salvar senha</button>'+
+    '<button class="btn btn-linha btn-bloco" data-fechar>Cancelar</button>');
+  $("#nsSalvar").addEventListener("click",function(){
+    var v=$("#nsValor").value;
+    if(v.length<4){ $("#nsErro").innerHTML='<div class="alerta">A senha precisa de pelo menos 4 caracteres.</div>'; return; }
+    chamar({acao:"senha-definir",nivel:nivel,novaSenha:v},null).then(function(r){
+      if(r.ok){ fecharModal(); toast("Senha de "+ROTULO[nivel]+" definida!"); recarregar(); }
+      else $("#nsErro").innerHTML='<div class="alerta">'+esc(r.erro||"Não deu.")+'</div>';
+    }).catch(function(){ $("#nsErro").innerHTML='<div class="alerta">Sem conexão agora.</div>'; });
+  });
+}
+
+/* ================= CRIANÇAS ================= */
+var filtroCri={ busca:"", turma:"" };
+function telaCriancas(){
+  var d=estado.dados, hoje=hojeStr();
+  var abertas={}; abertasHoje().forEach(function(k){ abertas[k.criancaId]=k; });
+  var lista=(d.criancas||[]).filter(function(c){
+    if(filtroCri.turma && c.turma!==filtroCri.turma) return false;
+    if(filtroCri.busca && norm(c.nome).indexOf(norm(filtroCri.busca))<0) return false;
+    return true;
+  });
+  var html='<div class="cartao"><h2>🧒 Crianças</h2><p class="desc">'+(d.criancas||[]).length+' cadastrada(s) · '+Object.keys(abertas).length+' na sala agora.</p>'+
+    '<div class="busca"><input id="buscaCri" placeholder="Buscar pelo nome..." value="'+esc(filtroCri.busca)+'">'+
+    '<select id="filtroTurma" class="filtro"><option value="">Todas as turmas</option>'+
+    (d.turmas||[]).map(function(t){ return '<option '+(filtroCri.turma===t?"selected":"")+'>'+esc(t)+'</option>'; }).join("")+'</select></div>'+
+    '<div class="linha">'+
+    (podeEditar("criancas")? '<button class="btn btn-roxo" id="novaCri">+ Nova criança</button>' : '')+
+    '<button class="btn btn-linha" id="imprimirLista">🖨️ Lista de presença de hoje</button></div></div>';
+
+  if(!lista.length) html+='<div class="cartao"><p class="desc">Nenhuma criança por aqui com esse filtro.</p></div>';
+  lista.forEach(function(c){
+    var k=abertas[c.id];
+    html+='<div class="cartao"><span class="nome-crianca">'+esc(c.nome)+'</span> '+
+      '<span class="etiqueta et-roxo">'+esc(c.turma)+'</span> '+
+      (c.visitante==="sim"? '<span class="etiqueta et-turquesa">Visitante</span>' : '')+
+      (k? ' <span class="etiqueta et-verde">Na sala desde '+horaBR(k.entrada)+'</span>' : '')+
+      '<div class="mut">Responsável: '+esc(c.responsavel||"—")+
+      (estado.auth.nivel==="mentora" ? "" : ' · '+esc(c.whatsappResp||""))+
+      (c.nascimento? ' · '+idade(c.nascimento)+' anos' : '')+'</div>'+
+      (c.imagem==="nao"? '<div class="alerta">📷 Autorização de imagem: NÃO fotografar nem filmar esta criança.</div>' : '')+
+      (c.alergias && estado.auth.nivel!=="mentora"? '<div class="aviso">⚠️ Alergias/cuidados: '+esc(c.alergias)+(c.cuidados? ' · '+esc(c.cuidados) : '')+'</div>' : '')+
+      '<div class="acoes linha" style="margin-top:9px">'+
+      (!k
+        ? '<button class="btn-peq" style="background:var(--turquesa);color:#fff" data-checkin="'+c.id+'">Check-in</button>'
+        : '<button class="btn-peq" style="background:var(--coral);color:#fff" data-checkout="'+k.id+'">Check-out</button>'+
+          '<button class="btn-peq btn-linha" data-etiqueta="'+k.id+'">🏷️ Etiqueta</button>')+
+      (foneReal(c.whatsappResp)? '<a class="btn-peq" style="background:#25D366;color:#fff;text-decoration:none" target="_blank" href="'+waLink(c.whatsappResp,"Olá, "+(c.responsavel||"")+"! Aqui é da equipe do Alvo Kids (AD Alvorada). ")+'">💬 Chamar os pais</a>' : '')+
+      (podeEditar("criancas")? '<button class="btn-peq btn-linha" data-editar-cri="'+c.id+'">Editar</button>' : '')+
+      '</div></div>';
+  });
+  $("#conteudo").innerHTML=html;
+
+  $("#buscaCri").addEventListener("input",function(e){ filtroCri.busca=e.target.value; clearTimeout(window._bc); window._bc=setTimeout(telaCriancas,250); var el=$("#buscaCri"); el.focus(); el.setSelectionRange(el.value.length,el.value.length); });
+  $("#filtroTurma").addEventListener("change",function(e){ filtroCri.turma=e.target.value; telaCriancas(); });
+  var nova=$("#novaCri"); if(nova) nova.addEventListener("click",function(){ formCrianca(null); });
+  $("#imprimirLista").addEventListener("click",imprimirListaHoje);
+  document.querySelectorAll("[data-editar-cri]").forEach(function(b){ b.addEventListener("click",function(){ formCrianca(criancaPorId(b.getAttribute("data-editar-cri"))); }); });
+  document.querySelectorAll("[data-checkin]").forEach(function(b){ b.addEventListener("click",function(){ fazerCheckin(b.getAttribute("data-checkin")); }); });
+  document.querySelectorAll("[data-checkout]").forEach(function(b){ b.addEventListener("click",function(){ formCheckout(b.getAttribute("data-checkout")); }); });
+  document.querySelectorAll("[data-etiqueta]").forEach(function(b){ b.addEventListener("click",function(){ imprimirEtiqueta(b.getAttribute("data-etiqueta")); }); });
+}
+function formCrianca(c){
+  var d=estado.dados, novo=!c;
+  c=c||{ nome:"",nascimento:"",turma:(d.turmas||[])[0]||"",responsavel:"",whatsappResp:"",autorizados:[],alergias:"",cuidados:"",visitante:"",imagem:"pendente",imagemData:"",contatoPref:"whatsapp" };
+  var aut=jsonArr(c.autorizados);
+  abrirModal('<h2>'+(novo?"Nova criança":"Editar criança")+'</h2>'+
+    '<label>Nome completo</label><input id="fcNome" value="'+esc(c.nome)+'">'+
+    '<label>Nascimento</label><input id="fcNasc" type="date" value="'+esc(c.nascimento)+'">'+
+    '<label>Turma</label><select id="fcTurma">'+(d.turmas||[]).map(function(t){ return '<option '+(c.turma===t?"selected":"")+'>'+esc(t)+'</option>'; }).join("")+'</select>'+
+    '<label>Responsável</label><input id="fcResp" value="'+esc(c.responsavel)+'">'+
+    '<label>WhatsApp do responsável (com DDD)</label><input id="fcFone" inputmode="tel" value="'+esc(c.whatsappResp)+'">'+
+    '<label>Quem pode buscar (um nome por linha)</label><textarea id="fcAut" rows="3">'+esc(aut.join("\n"))+'</textarea>'+
+    '<label>Alergias</label><input id="fcAlerg" value="'+esc(c.alergias)+'">'+
+    '<label>Cuidados especiais / inclusão</label><textarea id="fcCuid" rows="2">'+esc(c.cuidados||"")+'</textarea>'+
+    '<label>É visitante?</label><select id="fcVis"><option value="">Não</option><option value="sim" '+(c.visitante==="sim"?"selected":"")+'>Sim, visitante</option></select>'+
+    '<label>Autorização de imagem (LGPD)</label><select id="fcImg">'+
+      '<option value="pendente" '+(c.imagem==="pendente"?"selected":"")+'>Pendente</option>'+
+      '<option value="autorizado" '+(c.imagem==="autorizado"?"selected":"")+'>Autorizado</option>'+
+      '<option value="nao" '+(c.imagem==="nao"?"selected":"")+'>NÃO autorizado</option></select>'+
+    '<label>Preferência de contato do responsável</label><select id="fcContato">'+
+      '<option value="whatsapp" '+(c.contatoPref==="whatsapp"?"selected":"")+'>WhatsApp</option>'+
+      '<option value="ligacao" '+(c.contatoPref==="ligacao"?"selected":"")+'>Ligação</option>'+
+      '<option value="pessoalmente" '+(c.contatoPref==="pessoalmente"?"selected":"")+'>Pessoalmente</option></select>'+
+    '<div id="fcErro"></div>'+
+    '<button class="btn btn-roxo btn-bloco" id="fcSalvar">Salvar</button>'+
+    (!novo && gestao()? '<button class="btn btn-bloco" style="background:#FFE3E5;color:#B3232C" id="fcExcluir">Excluir cadastro</button>' : '')+
+    '<button class="btn btn-linha btn-bloco" data-fechar>Cancelar</button>');
+  $("#fcSalvar").addEventListener("click",function(){
+    var nome=$("#fcNome").value.trim();
+    if(nome.length<3){ $("#fcErro").innerHTML='<div class="alerta">A criança precisa de um nome.</div>'; return; }
+    var img=$("#fcImg").value;
+    var reg={ id: c.id||idNovo("cr"), nome:nome, nascimento:$("#fcNasc").value, turma:$("#fcTurma").value,
+      responsavel:$("#fcResp").value.trim(), whatsappResp:soDigitos($("#fcFone").value),
+      autorizados: JSON.stringify($("#fcAut").value.split("\n").map(function(s){ return s.trim(); }).filter(Boolean)),
+      alergias:$("#fcAlerg").value.trim(), cuidados:$("#fcCuid").value.trim(), visitante:$("#fcVis").value,
+      imagem: img, imagemData: img!=="pendente"? hojeStr() : (c.imagemData||""),
+      contatoPref:$("#fcContato").value, ativo:"sim", criadoEm: c.criadoEm||new Date().toISOString() };
+    fecharModal();
+    salvarColecao("criancas",[reg],function(){ irPara("criancas"); });
+  });
+  var ex=$("#fcExcluir"); if(ex) ex.addEventListener("click",function(){ fecharModal(); excluirRegistro("criancas",c.id,function(){ irPara("criancas"); }); });
+}
+function fazerCheckin(criancaId){
+  abrirModal('<h2>Check-in</h2><label>Nome do culto/encontro</label><input id="ckCulto" value="Culto">'+
+    '<button class="btn btn-turquesa btn-bloco" id="ckFazer">Confirmar entrada</button>'+
+    '<button class="btn btn-linha btn-bloco" data-fechar>Cancelar</button>');
+  $("#ckFazer").addEventListener("click",function(){
+    var culto=$("#ckCulto").value.trim()||"Culto";
+    chamar({acao:"checkin",criancaId:criancaId,culto:culto},{fila:true}).then(function(r){
+      fecharModal();
+      if(r.ok && r.checkin){ toast("Check-in feito! Código do dia: "+r.checkin.codigoDia);
+        estado.dados.checkins = estado.dados.checkins||[]; estado.dados.checkins.push(r.checkin); cacheSalvar();
+        imprimirEtiqueta(r.checkin.id); recarregar(); }
+      else if(r.naFila){ toast("Guardado neste aparelho — o código do dia nasce quando sincronizar."); }
+      else toast(r.erro||"Não deu.");
+    });
+  });
+}
+function checkinPorId(id){ var a=null; (estado.dados.checkins||[]).forEach(function(k){ if(String(k.id)===String(id)) a=k; }); return a; }
+function formCheckout(checkinId){
+  var k=checkinPorId(checkinId); if(!k) return;
+  var c=criancaPorId(k.criancaId);
+  var aut=jsonArr(c?c.autorizados:null);
+  abrirModal('<h2>Check-out — '+esc(c?c.nome:"")+'</h2>'+
+    '<p class="desc" style="color:var(--suave);font-weight:600">Autorizados: <b>'+esc((c&&c.responsavel)||"")+'</b>'+(aut.length? ', '+esc(aut.join(", ")) : '')+'</p>'+
+    '<label>Quem está buscando?</label><input id="coQuem" placeholder="Nome de quem busca">'+
+    '<label>Código do recibo/etiqueta</label><input id="coCodigo" style="text-transform:uppercase" placeholder="Ex.: K7P2">'+
+    (gestao()? '<label style="display:flex;gap:8px;align-items:center;color:#B3232C"><input type="checkbox" id="coExc" style="width:auto"> Autorizar como EXCEÇÃO (fora da lista/código)</label>' : '')+
+    '<div id="coErro"></div>'+
+    '<button class="btn btn-coral btn-bloco" id="coFazer">Confirmar saída</button>'+
+    '<button class="btn btn-linha btn-bloco" data-fechar>Cancelar</button>');
+  $("#coFazer").addEventListener("click",function(){
+    var corpo={ acao:"checkout", checkinId:checkinId, retiradoPor:$("#coQuem").value.trim(),
+      codigo:$("#coCodigo").value.trim(), excecao: gestao()? $("#coExc").checked : false };
+    chamar(corpo,{fila:true}).then(function(r){
+      if(r.ok){ fecharModal(); toast(r.naFila? "Saída guardada neste aparelho." : "Saída registrada. Deus abençoe! 💛"); recarregar(); }
+      else $("#coErro").innerHTML='<div class="alerta">'+esc(r.erro||"Não deu.")+'</div>';
+    });
+  });
+}
+function imprimirEtiqueta(checkinId){
+  var k=checkinPorId(checkinId); if(!k){ toast("Atualize a lista e tente de novo."); return; }
+  var c=criancaPorId(k.criancaId); if(!c) return;
+  $("#impressao").innerHTML=
+    '<div class="etiqueta-print"><h1>'+esc(c.nome)+'</h1><p>Turma: <b>'+esc(c.turma)+'</b> · '+esc(k.culto)+' · '+dataBR(k.data)+'</p>'+
+    '<p>Código do dia</p><div class="codigo">'+esc(k.codigoDia)+'</div>'+
+    (c.imagem==="nao"? '<p><b>NÃO fotografar nem filmar esta criança.</b></p>' : '')+'</div>'+
+    '<div class="etiqueta-print"><h1>Recibo do responsável</h1><p>Criança: <b>'+esc(c.nome)+'</b> · Turma '+esc(c.turma)+'</p>'+
+    '<p>Guarde este código: ele é a sua senha de retirada e da Área dos Pais em alvokids.com.br</p>'+
+    '<div class="codigo">'+esc(k.codigoDia)+'</div></div>';
+  window.print();
+}
+function imprimirListaHoje(){
+  var ks=checkinsHoje().sort(function(a,b){ return a.entrada<b.entrada?-1:1; });
+  var linhas=ks.map(function(k){
+    var c=criancaPorId(k.criancaId); if(!c) return "";
+    return '<tr><td>'+esc(c.nome)+(c.imagem==="nao"?' <b>(sem foto!)</b>':'')+'</td><td>'+esc(c.turma)+'</td><td>'+horaBR(k.entrada)+'</td><td>'+(k.saida? horaBR(k.saida):"—")+'</td><td>'+esc(k.retiradoPor||"")+'</td><td>'+esc(k.codigoDia)+'</td></tr>';
+  }).join("");
+  $("#impressao").innerHTML='<h1>Lista de presença — '+dataBR(hojeStr())+'</h1>'+
+    '<table><tr><th>Criança</th><th>Turma</th><th>Entrada</th><th>Saída</th><th>Retirado por</th><th>Código</th></tr>'+linhas+'</table>';
+  window.print();
+}
+</script>
+
+<script>
+"use strict";
+/* ================= ESCALAS ================= */
+function escalaPorId(id){ var a=null; (estado.dados.escalas||[]).forEach(function(e){ if(String(e.id)===String(id)) a=e; }); return a; }
+function telaEscalas(){
+  var d=estado.dados, hoje=hojeStr();
+  var lista=(d.escalas||[]).slice().sort(function(a,b){ return a.data<b.data?-1:1; });
+  var html='<div class="cartao"><h2>📅 Escalas</h2><p class="desc">Quem serve, em qual culto. O mural da semana aparece na tela inicial.</p>'+
+    '<div class="linha">'+(podeEditar("escalas")? '<button class="btn btn-roxo" id="novaEsc">+ Nova escala</button><button class="btn btn-amarelo" id="sugerirEsc">🔄 Sugerir escala (rodízio)</button>' : '')+
+    '<button class="btn btn-linha" id="impSemana">🖨️ Escala da semana</button></div></div>';
+  if(!lista.length) html+='<div class="cartao"><p class="desc">Nenhuma escala ainda.</p></div>';
+  lista.forEach(function(e){
+    var linhas=jsonArr(e.linhas);
+    html+='<div class="cartao"><h3>'+dataBR(e.data)+' · '+esc(e.culto)+'</h3>'+
+      (linhas.length? linhas.map(function(l){
+        var m=(d.equipe||[]).filter(function(x){ return String(x.id)===String(l.membroId); })[0];
+        return '<div class="linha" style="margin:5px 0"><span class="cresce">'+esc(l.funcao)+' — <b>'+esc(l.nome)+'</b></span>'+
+          (l.confirmado? '<span class="etiqueta et-verde">Confirmou ✓</span>' : '<span class="etiqueta et-amarelo">A confirmar</span>')+
+          (m && foneReal(m.whatsapp)? '<a class="btn-peq" style="background:#25D366;color:#fff;text-decoration:none" target="_blank" href="'+waLink(m.whatsapp,"Olá, "+l.nome+"! 💛 Lembrando da sua escala no Alvo Kids: "+e.culto+" dia "+dataBR(e.data)+", função "+l.funcao+". Qualquer imprevisto, avisa a coordenação. Deus te abençoe!")+'">💬 Lembrar</a>' : '')+
+          '</div>';
+      }).join("") : '<p class="desc">Sem ninguém escalado.</p>')+
+      (podeEditar("escalas")? '<div class="linha" style="margin-top:8px"><button class="btn-peq btn-linha" data-editar-esc="'+e.id+'">Editar</button><button class="btn-peq" style="background:#FFE3E5;color:#B3232C" data-excluir-esc="'+e.id+'">Excluir</button></div>' : '')+
+      '</div>';
+  });
+  $("#conteudo").innerHTML=html;
+  var n=$("#novaEsc"); if(n) n.addEventListener("click",function(){ formEscala(null); });
+  var s=$("#sugerirEsc"); if(s) s.addEventListener("click",sugerirEscala);
+  $("#impSemana").addEventListener("click",imprimirSemana);
+  document.querySelectorAll("[data-editar-esc]").forEach(function(b){ b.addEventListener("click",function(){ formEscala(escalaPorId(b.getAttribute("data-editar-esc"))); }); });
+  document.querySelectorAll("[data-excluir-esc]").forEach(function(b){ b.addEventListener("click",function(){ excluirRegistro("escalas",b.getAttribute("data-excluir-esc"),function(){ irPara("escalas"); }); }); });
+}
+function linhasEditorHtml(linhas){
+  var membros=(estado.dados.equipe||[]);
+  return linhas.map(function(l,i){
+    return '<div class="linha" style="margin:6px 0"><select data-linha-membro="'+i+'" style="flex:2">'+
+      membros.map(function(m){ return '<option value="'+m.id+'" '+(String(l.membroId)===String(m.id)?"selected":"")+'>'+esc(m.nome)+'</option>'; }).join("")+'</select>'+
+      '<input data-linha-funcao="'+i+'" value="'+esc(l.funcao||"")+'" placeholder="Função" style="flex:1">'+
+      '<button class="btn-peq" style="background:#FFE3E5;color:#B3232C" data-linha-tira="'+i+'">✕</button></div>';
+  }).join("");
+}
+function formEscala(e, linhasPre){
+  var d=estado.dados, novo=!e;
+  e=e||{ data:hojeStr(), culto:"Culto", linhas:"[]" };
+  var linhas=linhasPre||jsonArr(e.linhas);
+  if(!linhas.length) linhas=[{membroId:(d.equipe[0]||{}).id||"", nome:(d.equipe[0]||{}).nome||"", funcao:""}];
+  abrirModal('<h2>'+(novo?"Nova escala":"Editar escala")+'</h2>'+
+    '<label>Data</label><input id="feData" type="date" value="'+esc(e.data)+'">'+
+    '<label>Culto/encontro</label><input id="feCulto" value="'+esc(e.culto)+'">'+
+    '<label>Quem serve</label><div id="feLinhas">'+linhasEditorHtml(linhas)+'</div>'+
+    '<button class="btn btn-linha btn-bloco" id="feMais">+ Acrescentar pessoa</button>'+
+    '<div id="feErro"></div>'+
+    '<button class="btn btn-roxo btn-bloco" id="feSalvar">Salvar escala</button>'+
+    '<button class="btn btn-linha btn-bloco" data-fechar>Cancelar</button>');
+  function lerLinhas(){
+    var out=[];
+    document.querySelectorAll("[data-linha-membro]").forEach(function(sel){
+      var i=sel.getAttribute("data-linha-membro");
+      var m=(estado.dados.equipe||[]).filter(function(x){ return String(x.id)===String(sel.value); })[0];
+      out.push({ membroId:sel.value, nome:m?m.nome:"", funcao:document.querySelector('[data-linha-funcao="'+i+'"]').value.trim(), confirmado:"" });
+    });
+    return out;
+  }
+  $("#feMais").addEventListener("click",function(){
+    var atuais=lerLinhas(); atuais.push({membroId:(d.equipe[0]||{}).id||"", nome:(d.equipe[0]||{}).nome||"", funcao:""});
+    $("#feLinhas").innerHTML=linhasEditorHtml(atuais); ligarTira();
+  });
+  function ligarTira(){
+    document.querySelectorAll("[data-linha-tira]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var atuais=lerLinhas(); atuais.splice(Number(b.getAttribute("data-linha-tira")),1);
+        $("#feLinhas").innerHTML=linhasEditorHtml(atuais.length?atuais:[{membroId:"",nome:"",funcao:""}]); ligarTira();
+      });
+    });
+  }
+  ligarTira();
+  $("#feSalvar").addEventListener("click",function(){
+    var data=$("#feData").value, culto=$("#feCulto").value.trim();
+    if(!data||!culto){ $("#feErro").innerHTML='<div class="alerta">Preencha data e culto.</div>'; return; }
+    var reg={ id:e.id||idNovo("es"), data:data, culto:culto, linhas:JSON.stringify(lerLinhas()), atualizado:new Date().toISOString() };
+    fecharModal(); salvarColecao("escalas",[reg],function(){ irPara("escalas"); });
+  });
+}
+function sugerirEscala(){
+  var d=estado.dados;
+  var contagem={};
+  (d.escalas||[]).forEach(function(e){ jsonArr(e.linhas).forEach(function(l){ contagem[l.membroId]=(contagem[l.membroId]||0)+1; }); });
+  var membros=(d.equipe||[]).slice().sort(function(a,b){ return (contagem[a.id]||0)-(contagem[b.id]||0); });
+  var funcoes=["Recepção/Check-in","Professor(a)","Auxiliar","Louvor","Berçário"];
+  var linhas=funcoes.map(function(f,i){
+    var m=membros[i%membros.length]||{id:"",nome:""};
+    return { membroId:m.id, nome:m.nome, funcao:f, confirmado:"" };
+  });
+  toast("Sugestão por rodízio: quem serviu menos entra primeiro. Revise antes de salvar.");
+  formEscala(null, linhas);
+}
+function imprimirSemana(){
+  var hoje=hojeStr(), fim=somarDias(hoje,6);
+  var lista=(estado.dados.escalas||[]).filter(function(e){ return e.data>=hoje && e.data<=fim; })
+    .sort(function(a,b){ return a.data<b.data?-1:1; });
+  var corpo=lista.map(function(e){
+    var linhas=jsonArr(e.linhas).map(function(l){ return '<tr><td>'+esc(l.funcao)+'</td><td>'+esc(l.nome)+'</td><td>'+(l.confirmado?"Confirmou":"A confirmar")+'</td></tr>'; }).join("");
+    return '<h2>'+dataBR(e.data)+' · '+esc(e.culto)+'</h2><table><tr><th>Função</th><th>Quem</th><th>Presença</th></tr>'+linhas+'</table>';
+  }).join("");
+  $("#impressao").innerHTML='<h1>Escala da semana — Alvo Kids</h1>'+(corpo||'<p>Nenhuma escala nesta semana.</p>');
+  window.print();
+}
+
+/* ================= EQUIPE ================= */
+function membroPorId(id){ var a=null; (estado.dados.equipe||[]).forEach(function(m){ if(String(m.id)===String(id)) a=m; }); return a; }
+function telaEquipe(){
+  var d=estado.dados;
+  var html='<div class="cartao"><h2>🤝 Equipe</h2><p class="desc">'+(d.equipe||[]).length+' pessoa(s) servindo no Alvo Kids.</p>'+
+    (podeEditar("equipe")? '<button class="btn btn-roxo" id="novoMembro">+ Nova pessoa</button>' : '')+
+    (gestao()? ' <button class="btn btn-amarelo" id="verFila">📥 Cadastros aguardando aprovação</button>' : '')+
+    '</div><div id="filaBox"></div>';
+  var grupos={};
+  (d.equipe||[]).forEach(function(m){ (grupos[m.funcao]=grupos[m.funcao]||[]).push(m); });
+  Object.keys(grupos).forEach(function(f){
+    html+='<div class="cartao"><h3>'+esc(ROTULO[f]||f)+'</h3>'+grupos[f].map(function(m){
+      return '<div class="item"><span class="nome-crianca" style="font-size:1.02rem">'+esc(m.nome)+'</span>'+
+        (m.turma? ' <span class="etiqueta et-roxo">'+esc(m.turma)+'</span>' : '')+
+        '<div class="mut">'+esc(m.whatsapp||"")+(m.obs? ' · '+esc(m.obs) : '')+'</div>'+
+        '<div class="linha" style="margin-top:6px">'+
+        (foneReal(m.whatsapp)? '<a class="btn-peq" style="background:#25D366;color:#fff;text-decoration:none" target="_blank" href="'+waLink(m.whatsapp,"Olá, "+m.nome+"! Aqui é do Alvo Kids (AD Alvorada). 💛")+'">💬 WhatsApp</a>' : '')+
+        (podeEditar("equipe")? '<button class="btn-peq btn-linha" data-editar-membro="'+m.id+'">Editar</button>' : '')+
+        '</div></div>';
+    }).join("")+'</div>';
+  });
+  if(gestao()){
+    html+='<div class="cartao"><h3>🔗 Link de cadastro</h3><p class="desc">Quem abre o link preenche o cadastro, que chega na fila acima pra você aprovar. O link leva o código do convite — gere um novo se o antigo vazar.</p>'+
+      '<div class="linha"><button class="btn btn-linha" id="copiarLink">Copiar mensagem pro grupo</button>'+
+      '<button class="btn btn-linha" id="novoCodigo">Gerar link novo</button></div><div id="linkBox" class="mut" style="margin-top:8px"></div></div>';
+  }
+  $("#conteudo").innerHTML=html;
+  var nm=$("#novoMembro"); if(nm) nm.addEventListener("click",function(){ formMembro(null); });
+  document.querySelectorAll("[data-editar-membro]").forEach(function(b){ b.addEventListener("click",function(){ formMembro(membroPorId(b.getAttribute("data-editar-membro"))); }); });
+  var vf=$("#verFila"); if(vf) vf.addEventListener("click",carregarFila);
+  var cl=$("#copiarLink"); if(cl) cl.addEventListener("click",function(){
+    chamar({acao:"cadastro-codigo"},null).then(function(r){
+      if(!r.ok){ toast(r.erro||"Não deu."); return; }
+      var link=location.origin+location.pathname+"?cadastro="+r.codigoCadastro;
+      var msg="Olá, equipe do Alvo Kids! 💛 Faça seu cadastro no sistema do ministério infantil neste link: "+link+" — é rapidinho: nome, função, turma e WhatsApp. Depois a coordenação aprova. Deus abençoe!";
+      $("#linkBox").textContent=link;
+      if(navigator.clipboard) navigator.clipboard.writeText(msg).then(function(){ toast("Mensagem copiada! Cole no grupo."); });
+      else toast("Link na tela — copie a mensagem do código-fonte? Use o link acima.");
+    }).catch(function(){ toast("Sem conexão agora."); });
+  });
+  var nc=$("#novoCodigo"); if(nc) nc.addEventListener("click",function(){
+    if(!confirm("Gerar um link novo MATA o link antigo na hora. Continuar?")) return;
+    chamar({acao:"cadastro-codigo-novo"},null).then(function(r){
+      if(r.ok) toast("Link novo gerado! Copie a mensagem de novo pro grupo."); else toast(r.erro||"Não deu.");
+    }).catch(function(){ toast("Sem conexão agora."); });
+  });
+}
+function carregarFila(){
+  var caixa=$("#filaBox"); caixa.innerHTML='<div class="cartao"><p class="desc">Carregando a fila...</p></div>';
+  chamar({acao:"solicitacoes-ler"},null).then(function(r){
+    if(!r.ok){ caixa.innerHTML='<div class="cartao"><div class="alerta">'+esc(r.erro||"Não deu.")+'</div></div>'; return; }
+    var fila=r.solicitacoes||[];
+    if(!fila.length){ caixa.innerHTML='<div class="cartao"><h3>📥 Cadastros aguardando</h3><p class="desc">Ninguém aguardando agora. 🙌</p></div>'; return; }
+    caixa.innerHTML='<div class="cartao"><h3>📥 Cadastros aguardando aprovação ('+fila.length+')</h3>'+
+      fila.map(function(s){
+        return '<div class="item"><span class="nome-crianca" style="font-size:1.02rem">'+esc(s.nome)+'</span>'+
+          '<div class="mut">'+esc(ROTULO[s.funcao]||s.funcao)+(s.turma? ' · '+esc(s.turma) : '')+' · '+esc(s.whatsapp)+(s.obs? ' · '+esc(s.obs) : '')+'</div>'+
+          '<label>Função ao aprovar</label><select id="apF-'+s.id+'">'+Object.keys(ROTULO).map(function(f){ return '<option value="'+f+'" '+(s.funcao===f?"selected":"")+'>'+ROTULO[f]+'</option>'; }).join("")+'</select>'+
+          '<label>Turma (professor(a))</label><select id="apT-'+s.id+'"><option value="">—</option>'+(estado.dados.turmas||[]).map(function(t){ return '<option '+(s.turma===t?"selected":"")+'>'+esc(t)+'</option>'; }).join("")+'</select>'+
+          '<div class="linha" style="margin-top:8px"><button class="btn-peq" style="background:var(--verde);color:#fff" data-aprovar="'+s.id+'">✓ Aprovar</button>'+
+          '<button class="btn-peq" style="background:#FFE3E5;color:#B3232C" data-recusar="'+s.id+'">Recusar</button></div></div>';
+      }).join("")+'</div>';
+    caixa.querySelectorAll("[data-aprovar]").forEach(function(b){
+      b.addEventListener("click",function(){
+        var id=b.getAttribute("data-aprovar");
+        chamar({acao:"solicitacao-aprovar",id:id,funcao:$("#apF-"+CSS.escape(id)).value,turma:$("#apT-"+CSS.escape(id)).value},null)
+          .then(function(r){ if(r.ok){ toast("Cadastro aprovado! 🎉"); carregarFila(); recarregar(); } else toast(r.erro||"Não deu."); })
+          .catch(function(){ toast("Sem conexão agora."); });
+      });
+    });
+    caixa.querySelectorAll("[data-recusar]").forEach(function(b){
+      b.addEventListener("click",function(){
+        if(!confirm("Recusar este cadastro?")) return;
+        chamar({acao:"solicitacao-recusar",id:b.getAttribute("data-recusar")},null)
+          .then(function(r){ if(r.ok){ toast("Cadastro recusado."); carregarFila(); } else toast(r.erro||"Não deu."); })
+          .catch(function(){ toast("Sem conexão agora."); });
+      });
+    });
+  }).catch(function(){ caixa.innerHTML='<div class="cartao"><div class="alerta">Sem conexão agora.</div></div>'; });
+}
+function formMembro(m){
+  var d=estado.dados, novo=!m;
+  m=m||{ nome:"",funcao:"equipe",turma:"",whatsapp:"",obs:"" };
+  abrirModal('<h2>'+(novo?"Nova pessoa":"Editar pessoa")+'</h2>'+
+    '<label>Nome completo</label><input id="fmNome" value="'+esc(m.nome)+'">'+
+    '<label>Função</label><select id="fmFuncao">'+Object.keys(ROTULO).map(function(f){ return '<option value="'+f+'" '+(m.funcao===f?"selected":"")+'>'+ROTULO[f]+'</option>'; }).join("")+'</select>'+
+    '<label>Turma (professor(a))</label><select id="fmTurma"><option value="">—</option>'+(d.turmas||[]).map(function(t){ return '<option '+(m.turma===t?"selected":"")+'>'+esc(t)+'</option>'; }).join("")+'</select>'+
+    '<label>WhatsApp (com DDD)</label><input id="fmFone" inputmode="tel" value="'+esc(m.whatsapp)+'">'+
+    '<label>Observação</label><textarea id="fmObs" rows="2">'+esc(m.obs||"")+'</textarea>'+
+    '<div id="fmErro"></div>'+
+    '<button class="btn btn-roxo btn-bloco" id="fmSalvar">Salvar</button>'+
+    (!novo && gestao()? '<button class="btn btn-bloco" style="background:#FFE3E5;color:#B3232C" id="fmExcluir">Excluir</button>' : '')+
+    '<button class="btn btn-linha btn-bloco" data-fechar>Cancelar</button>');
+  $("#fmSalvar").addEventListener("click",function(){
+    var nome=$("#fmNome").value.trim();
+    if(nome.length<3){ $("#fmErro").innerHTML='<div class="alerta">A pessoa precisa de um nome.</div>'; return; }
+    var reg={ id:m.id||idNovo("eq"), nome:nome, funcao:$("#fmFuncao").value, turma:$("#fmTurma").value,
+      whatsapp:soDigitos($("#fmFone").value), obs:$("#fmObs").value.trim(), ativo:"sim", criadoEm:m.criadoEm||new Date().toISOString() };
+    fecharModal(); salvarColecao("equipe",[reg],function(){ irPara("equipe"); });
+  });
+  var ex=$("#fmExcluir"); if(ex) ex.addEventListener("click",function(){ fecharModal(); excluirRegistro("equipe",m.id,function(){ irPara("equipe"); }); });
+}
+
+/* ================= PLANEJAR ================= */
+var filtroPlano={ busca:"", turma:"" };
+function planoPorId(id){ var a=null; (estado.dados.planos||[]).forEach(function(p){ if(String(p.id)===String(id)) a=p; }); return a; }
+function telaPlanejar(){
+  var d=estado.dados;
+  var lista=(d.planos||[]).filter(function(p){
+    if(filtroPlano.turma && p.turma!==filtroPlano.turma) return false;
+    if(filtroPlano.busca && norm((p.titulo||"")+" "+(p.versiculo||"")).indexOf(norm(filtroPlano.busca))<0) return false;
+    return true;
+  }).sort(function(a,b){ return a.data<b.data?1:-1; });
+  var html='<div class="cartao"><h2>🎨 Planejar</h2><p class="desc">A aula pronta: versículo base, materiais e o roteiro passo a passo.</p>'+
+    '<div class="busca"><input id="buscaPlano" placeholder="Buscar aula ou versículo..." value="'+esc(filtroPlano.busca)+'">'+
+    '<select id="filtroTurmaPlano" class="filtro"><option value="">Todas</option>'+(d.turmas||[]).map(function(t){ return '<option '+(filtroPlano.turma===t?"selected":"")+'>'+esc(t)+'</option>'; }).join("")+'</select></div>'+
+    (podeEditar("planos")? '<button class="btn btn-roxo" id="novoPlano">+ Novo planejamento</button>' : '')+'</div>';
+  if(!lista.length) html+='<div class="cartao"><p class="desc">Nenhum planejamento por aqui.</p></div>';
+  lista.forEach(function(p){
+    html+='<div class="cartao"><h3>'+esc(p.titulo)+'</h3>'+
+      '<div class="mut">'+dataBR(p.data)+' · '+esc(p.turma||"Todas as turmas")+(p.versiculo? ' · 📖 '+esc(p.versiculo) : '')+'</div>'+
+      '<details class="material"><summary>Ver material da aula</summary>'+
+      (p.materiais? '<p><b>Materiais:</b></p><pre>'+esc(p.materiais)+'</pre>' : '')+
+      (p.roteiro? '<p><b>Roteiro:</b></p><pre>'+esc(p.roteiro)+'</pre>' : '')+
+      (p.anexoUrl? '<p><a href="'+esc(p.anexoUrl)+'" target="_blank">🔗 '+esc(p.anexoTitulo||"Anexo")+'</a></p>' : '')+
+      '</details>'+
+      (podeEditar("planos")? '<div class="linha" style="margin-top:8px"><button class="btn-peq btn-linha" data-editar-plano="'+p.id+'">Editar</button><button class="btn-peq" style="background:#FFE3E5;color:#B3232C" data-excluir-plano="'+p.id+'">Excluir</button></div>' : '')+
+      '</div>';
+  });
+  $("#conteudo").innerHTML=html;
+  $("#buscaPlano").addEventListener("input",function(e){ filtroPlano.busca=e.target.value; clearTimeout(window._bp); window._bp=setTimeout(telaPlanejar,250); var el=$("#buscaPlano"); el.focus(); el.setSelectionRange(el.value.length,el.value.length); });
+  $("#filtroTurmaPlano").addEventListener("change",function(e){ filtroPlano.turma=e.target.value; telaPlanejar(); });
+  var np=$("#novoPlano"); if(np) np.addEventListener("click",function(){ formPlano(null); });
+  document.querySelectorAll("[data-editar-plano]").forEach(function(b){ b.addEventListener("click",function(){ formPlano(planoPorId(b.getAttribute("data-editar-plano"))); }); });
+  document.querySelectorAll("[data-excluir-plano]").forEach(function(b){ b.addEventListener("click",function(){ excluirRegistro("planos",b.getAttribute("data-excluir-plano"),function(){ irPara("planejar"); }); }); });
+}
+function formPlano(p){
+  var d=estado.dados, novo=!p;
+  p=p||{ data:hojeStr(), turma:"", titulo:"", versiculo:"", materiais:"", roteiro:"", anexoTitulo:"", anexoUrl:"" };
+  abrirModal('<h2>'+(novo?"Novo planejamento":"Editar planejamento")+'</h2>'+
+    '<label>Data da aula</label><input id="fpData" type="date" value="'+esc(p.data)+'">'+
+    '<label>Turma</label><select id="fpTurma"><option value="">Todas as turmas</option>'+(d.turmas||[]).map(function(t){ return '<option '+(p.turma===t?"selected":"")+'>'+esc(t)+'</option>'; }).join("")+'</select>'+
+    '<label>Título da aula</label><input id="fpTitulo" value="'+esc(p.titulo)+'">'+
+    '<label>Versículo base</label><input id="fpVers" value="'+esc(p.versiculo)+'">'+
+    '<label>Materiais necessários</label><textarea id="fpMat" rows="3">'+esc(p.materiais)+'</textarea>'+
+    '<label>Roteiro passo a passo</label><textarea id="fpRot" rows="6">'+esc(p.roteiro)+'</textarea>'+
+    '<label>Título do anexo (link)</label><input id="fpAnexoT" value="'+esc(p.anexoTitulo||"")+'">'+
+    '<label>Endereço do anexo (https://...)</label><input id="fpAnexoU" value="'+esc(p.anexoUrl||"")+'" placeholder="https://...">'+
+    '<div id="fpErro"></div>'+
+    '<button class="btn btn-roxo btn-bloco" id="fpSalvar">Salvar</button>'+
+    '<button class="btn btn-linha btn-bloco" data-fechar>Cancelar</button>');
+  $("#fpSalvar").addEventListener("click",function(){
+    var titulo=$("#fpTitulo").value.trim();
+    if(!titulo){ $("#fpErro").innerHTML='<div class="alerta">Dê um título pra aula.</div>'; return; }
+    var url=$("#fpAnexoU").value.trim();
+    if(url && !/^https?:\/\//i.test(url)){ $("#fpErro").innerHTML='<div class="alerta">O anexo precisa ser um link começando com https://</div>'; return; }
+    var reg={ id:p.id||idNovo("pl"), data:$("#fpData").value, turma:$("#fpTurma").value, titulo:titulo,
+      versiculo:$("#fpVers").value.trim(), materiais:$("#fpMat").value, roteiro:$("#fpRot").value,
+      anexoTitulo:$("#fpAnexoT").value.trim(), anexoUrl:url, atualizado:new Date().toISOString() };
+    fecharModal(); salvarColecao("planos",[reg],function(){ irPara("planejar"); });
+  });
+}
+
+/* ================= MENTORIA ================= */
+function telaMentoria(){
+  var d=estado.dados, hoje=hojeStr();
+  var itens=d.mentoria||[];
+  function secao(tipo, titulo, emoji){
+    var da=itens.filter(function(m){ return m.tipo===tipo; });
+    if(!da.length && !podeEditar("mentoria")) return "";
+    var s='<div class="cartao"><h3>'+emoji+' '+titulo+'</h3>';
+    if(!da.length) s+='<p class="desc">Nada por aqui ainda.</p>';
+    da.forEach(function(m){
+      s+='<div class="item"><b>'+esc(m.titulo)+'</b>'+
+        (m.turma? ' <span class="etiqueta et-roxo">'+esc(m.turma)+'</span>' : ' <span class="etiqueta et-turquesa">Todas as turmas</span>')+
+        '<div class="mut">'+(m.data? dataBR(m.data)+' · ' : '')+esc(m.autor||"")+'</div>'+
+        '<pre style="white-space:pre-wrap;font-family:inherit;margin:6px 0 0">'+esc(m.texto)+'</pre>'+
+        (podeEditar("mentoria")? '<div class="linha" style="margin-top:7px"><button class="btn-peq btn-linha" data-editar-ment="'+m.id+'">Editar</button>'+(gestao()? '<button class="btn-peq" style="background:#FFE3E5;color:#B3232C" data-excluir-ment="'+m.id+'">Excluir</button>' : '')+'</div>' : '')+
+        '</div>';
+    });
+    if(podeEditar("mentoria")) s+='<button class="btn btn-roxo" data-novo-ment="'+tipo+'">+ Novo em '+titulo+'</button>';
+    return s+'</div>';
+  }
+  /* frequência a partir dos check-ins */
+  var freqHtml="";
+  if(estado.auth.nivel!=="professor"){
+    var porCrianca={};
+    (d.checkins||[]).forEach(function(k){ (porCrianca[k.criancaId]=porCrianca[k.criancaId]||[]).push(k.data); });
+    var mesAtual=hoje.slice(0,7);
+    var linhasFreq=(d.criancas||[]).map(function(c){
+      var datas=(porCrianca[c.id]||[]).sort();
+      var noMes=datas.filter(function(x){ return x.slice(0,7)===mesAtual; }).length;
+      var ultima=datas.length? datas[datas.length-1] : "";
+      var semanasSem = ultima? Math.floor((new Date(hoje+"T12:00:00")-new Date(ultima+"T12:00:00"))/(7*24*3600*1000)) : 99;
+      return { c:c, noMes:noMes, ultima:ultima, atencao: semanasSem>=3 };
+    }).sort(function(a,b){ return a.noMes-b.noMes; });
+    freqHtml='<div class="cartao"><h3>📊 Frequência das crianças</h3><p class="desc">Presenças neste mês, pela entrada no check-in. Quem some há 3+ semanas precisa de atenção e carinho.</p>'+
+      linhasFreq.map(function(f){
+        return '<div class="item"><span class="nome-crianca" style="font-size:1rem">'+esc(f.c.nome)+'</span> <span class="etiqueta et-roxo">'+esc(f.c.turma)+'</span> '+
+          '<span class="etiqueta '+(f.noMes? "et-verde":"et-amarelo")+'">'+f.noMes+'x neste mês</span>'+
+          (f.atencao? ' <span class="etiqueta et-coral">Precisando de atenção</span>' : '')+
+          '<div class="mut">Última presença: '+(f.ultima? dataBR(f.ultima) : "ainda não veio")+'</div></div>';
+      }).join("")+'</div>';
+  }
+  var atividades='<div class="cartao"><h3>🌱 Atividades do ministério</h3><div class="linha">'+
+    '<span class="etiqueta et-roxo" style="padding:8px 13px">'+(d.criancas||[]).length+' crianças</span>'+
+    '<span class="etiqueta et-turquesa" style="padding:8px 13px">'+(d.equipe||[]).length+' na equipe</span>'+
+    '<span class="etiqueta et-amarelo" style="padding:8px 13px">'+(d.escalas||[]).length+' escalas</span>'+
+    '<span class="etiqueta et-coral" style="padding:8px 13px">'+itens.length+' itens de mentoria</span></div></div>';
+
+  $("#conteudo").innerHTML='<div class="cartao"><h2>💛 Mentoria do Kids</h2><p class="desc">Cuidado com quem cuida: materiais, formação e o olhar pra cada criança — com inclusão no coração.</p></div>'+
+    atividades+
+    secao("material","Materiais de mentoria","📚")+
+    secao("treinamento","Treinamento","🎓")+
+    secao("foco","Foco e inclusão","🧩")+
+    secao("reuniao","Reuniões de mentoria","🗣️")+
+    secao("recado","Recados por turma","📣")+
+    freqHtml;
+
+  document.querySelectorAll("[data-novo-ment]").forEach(function(b){ b.addEventListener("click",function(){ formMentoria(null,b.getAttribute("data-novo-ment")); }); });
+  document.querySelectorAll("[data-editar-ment]").forEach(function(b){ b.addEventListener("click",function(){
+    var m=null; itens.forEach(function(x){ if(String(x.id)===b.getAttribute("data-editar-ment")) m=x; }); formMentoria(m,m?m.tipo:"material");
+  }); });
+  document.querySelectorAll("[data-excluir-ment]").forEach(function(b){ b.addEventListener("click",function(){ excluirRegistro("mentoria",b.getAttribute("data-excluir-ment"),function(){ irPara("mentoria"); }); }); });
+}
+function formMentoria(m, tipo){
+  var d=estado.dados, novo=!m;
+  m=m||{ tipo:tipo, titulo:"", texto:"", turma:"", data:hojeStr(), autor:ROTULO[estado.auth.nivel] };
+  var tipos={ material:"Material", treinamento:"Treinamento", foco:"Foco/Inclusão", reuniao:"Reunião", recado:"Recado" };
+  abrirModal('<h2>'+(novo?"Novo item":"Editar item")+' — '+tipos[tipo]+'</h2>'+
+    '<label>Título</label><input id="fmTitulo" value="'+esc(m.titulo)+'">'+
+    '<label>Texto</label><textarea id="fmTexto" rows="7">'+esc(m.texto)+'</textarea>'+
+    (tipo==="recado"? '<label>Recado para</label><select id="fmTurma"><option value="">Todas as turmas</option>'+(d.turmas||[]).map(function(t){ return '<option '+(m.turma===t?"selected":"")+'>'+esc(t)+'</option>'; }).join("")+'</select>' : '<input type="hidden" id="fmTurma" value="">')+
+    '<label>Data</label><input id="fmData" type="date" value="'+esc(m.data||hojeStr())+'">'+
+    '<div id="fmErro2"></div>'+
+    '<button class="btn btn-roxo btn-bloco" id="fmSalvar2">Salvar</button>'+
+    '<button class="btn btn-linha btn-bloco" data-fechar>Cancelar</button>');
+  $("#fmSalvar2").addEventListener("click",function(){
+    var titulo=$("#fmTitulo").value.trim();
+    if(!titulo){ $("#fmErro2").innerHTML='<div class="alerta">Dê um título.</div>'; return; }
+    var reg={ id:m.id||idNovo("me"), tipo:tipo, titulo:titulo, texto:$("#fmTexto").value,
+      turma:$("#fmTurma").value, data:$("#fmData").value, autor:m.autor||ROTULO[estado.auth.nivel], atualizado:new Date().toISOString() };
+    fecharModal(); salvarColecao("mentoria",[reg],function(){ irPara("mentoria"); });
+  });
+}
+
+/* ================= TELÃO ================= */
+var telaoTimer=null, relogioTimer=null;
+function abrirTelao(){
+  $("#telao").classList.remove("oculto");
+  function relogio(){
+    var a=new Date();
+    $("#telaoRelogio").textContent=String(a.getHours()).padStart(2,"0")+":"+String(a.getMinutes()).padStart(2,"0");
+    $("#telaoData").textContent=a.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+  }
+  relogio(); relogioTimer=setInterval(relogio,10000);
+  function atualizar(){
+    chamar({acao:"telao"},null).then(function(r){
+      if(!r.ok) return;
+      $("#telaoSalas").innerHTML=Object.keys(r.salas).map(function(t){
+        return '<div class="sala"><span>'+esc(t)+'</span><b>'+r.salas[t]+'</b><span>na sala</span></div>';
+      }).join("");
+      $("#telaoProx").innerHTML=(r.proximas||[]).map(function(p){
+        return '<div class="prox">📅 <b>'+dataBR(p.data)+'</b> · '+esc(p.culto)+' — '+p.escalados+' escalado(s)'+(p.funcoes&&p.funcoes.length? ' · '+esc(p.funcoes.join(", ")) : '')+'</div>';
+      }).join("")||'<div class="prox">Nenhuma escala próxima.</div>';
+    }).catch(function(){});
+  }
+  atualizar(); telaoTimer=setInterval(atualizar,15000);
+}
+$("#sairTelao").addEventListener("click",function(){
+  $("#telao").classList.add("oculto");
+  if(telaoTimer) clearInterval(telaoTimer);
+  if(relogioTimer) clearInterval(relogioTimer);
+});
+
+/* ================= PARTIDA ================= */
+$("#logoEntrada").src=LOGO; $("#logoTopo").src=LOGO;
+(function partida(){
+  var params=new URLSearchParams(location.search);
+  var cad=params.get("cadastro");
+  if(cad && cad!=="1"){
+    $("#cadCodigo").value=cad.toUpperCase();
+    $("#cadCodigoBox").classList.add("oculto");
+    mostrarBloco("#blocoCadastro");
+  } else if(params.get("pais")){
+    mostrarBloco("#blocoPais");
+  }
+  getNuvem().then(function(r){
+    if(r && r.ok){ estado.niveis=r.niveis||{}; estado.turmas=r.turmas||[]; }
+    var sel=$("#cadTurma");
+    sel.innerHTML='<option value="">—</option>'+estado.turmas.map(function(t){ return '<option>'+esc(t)+'</option>'; }).join("");
+    montarNiveis();
+    /* sessão guardada: abre com a cópia do aparelho e atualiza por trás */
+    var auth=sessaoLer();
+    if(auth){
+      estado.auth=auth;
+      var cache=cacheLer();
+      if(cache){ estado.dados=cache; entrarNoApp(); recarregar(); }
+      else {
+        postNuvem({acao:"entrar",auth:auth}).then(function(r2){
+          if(r2 && r2.ok){ estado.dados=r2; cacheSalvar(); entrarNoApp(); }
+          else { estado.auth=null; try{ localStorage.removeItem("akext-auth"); }catch(e){} }
+        }).catch(function(){ /* sem rede: fica na entrada */ });
+      }
+    }
+    enviarFila();
+  }).catch(function(){
+    montarNiveis();
+    toast("Sem conexão com a nuvem agora. Confira a internet e recarregue.");
+  });
+})();
 </script>
 </body>
 </html>

@@ -218,6 +218,10 @@ details.material pre{white-space:pre-wrap;font-family:inherit;font-size:.95rem;m
 #telao .sala span{font-weight:800;color:#D9C8F2}
 #telao .prox{background:rgba(255,255,255,.09);border-radius:22px;padding:18px 22px;margin:12px 0;font-size:clamp(1.05rem,2.6vw,1.5rem);font-weight:800}
 #telao .prox b{color:var(--amarelo)}
+#telao .sessao{text-align:center;margin:3vh 0 1vh}
+#telao .sessao-rotulo{font-size:clamp(1.1rem,3vw,1.7rem);font-weight:800;color:#D9C8F2}
+#telao .sessao-tempo{font-family:'Baloo 2',sans-serif;font-size:clamp(2.8rem,9vw,6rem);line-height:1.05;color:var(--amarelo)}
+#telao .sessao-tempo.encerrado{color:#fff;background:var(--coral);border-radius:22px;padding:10px 22px;display:inline-block}
 #sairTelao{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.14);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-weight:900}
 
 /* ---------- padrão visual interno (mesmo vocabulário da capa) ---------- */
@@ -449,6 +453,10 @@ details.material{border-color:#9ADCDB}
   <button id="sairTelao">Sair do telão</button>
   <div class="relogio" id="telaoRelogio">--:--</div>
   <div class="data-t" id="telaoData"></div>
+  <div class="sessao">
+    <div class="sessao-rotulo" id="telaoSessaoRotulo">⏱ Tempo da aula</div>
+    <div class="sessao-tempo" id="telaoTempo">Aguardando o início</div>
+  </div>
   <div class="salas" id="telaoSalas"></div>
   <div id="telaoProx"></div>
 </div>
@@ -489,6 +497,35 @@ function hojeStr(d){ d=d||new Date(); return d.getFullYear()+"-"+String(d.getMon
 function somarDias(str,n){ var d=new Date(str+"T12:00:00"); d.setDate(d.getDate()+n); return hojeStr(d); }
 function dataBR(str){ if(!str) return ""; var p=String(str).slice(0,10).split("-"); return p.length===3? p[2]+"/"+p[1]+"/"+p[0] : str; }
 function horaBR(iso){ if(!iso) return ""; var d=new Date(iso); if(isNaN(d)) return ""; return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
+/* ---------- tempos da sessão (cronômetro do telão e Área dos Pais) ----------
+   Funções puras: recebem os instantes e devolvem o texto, pra
+   poderem ser testadas sem relógio de verdade. */
+/* Duração decorada curta: "42 min", "1h10", "2h". */
+function fmtDecorrido(ms){
+  var min=Math.max(0,Math.round((Number(ms)||0)/60000));
+  if(min<60) return min+" min";
+  var h=Math.floor(min/60), m=min%60;
+  return m? h+"h"+String(m).padStart(2,"0") : h+"h";
+}
+/* Contagem regressiva grande do telão: "1:12:30" (1h+) ou "42:15". */
+function fmtHMS(ms){
+  var s=Math.max(0,Math.ceil((Number(ms)||0)/1000));
+  var h=Math.floor(s/3600), m=Math.floor((s%3600)/60), ss=s%60;
+  var p=function(n){ return String(n).padStart(2,"0"); };
+  return h>0? h+":"+p(m)+":"+p(ss) : p(m)+":"+p(ss);
+}
+/* O que o telão mostra: sem início (ou nuvem antiga, sem o campo)
+   = aguardando; dentro do tempo = "Faltam H:MM:SS"; passou =
+   encerrado. A duração cai pra 90 min se vier vazia. */
+function telaoTempoInfo(inicioISO, durMin, agoraMs){
+  if(!inicioISO) return { estado:"aguardando", texto:"Aguardando o início" };
+  var ini=new Date(inicioISO).getTime();
+  if(isNaN(ini)) return { estado:"aguardando", texto:"Aguardando o início" };
+  var dur=(Number(durMin)>0? Number(durMin):90)*60000;
+  var falta=ini+dur-agoraMs;
+  if(falta<=0) return { estado:"encerrado", texto:"Tempo encerrado" };
+  return { estado:"contando", texto:"Faltam "+fmtHMS(falta), faltaMs:falta };
+}
 function idade(nasc,ref){ if(!nasc) return null; var a=new Date(nasc+"T12:00:00"), b=new Date((ref||hojeStr())+"T12:00:00"); var i=b.getFullYear()-a.getFullYear(); if(b.getMonth()<a.getMonth()||(b.getMonth()===a.getMonth()&&b.getDate()<a.getDate())) i--; return i; }
 function soDigitos(s){ return String(s||"").replace(/\D/g,""); }
 function norm(s){ return String(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/\s+/g," ").trim(); }
@@ -578,18 +615,37 @@ document.querySelectorAll("[data-voltar-entrada]").forEach(function(b){
 $("#irPais").addEventListener("click",function(){ mostrarBloco("#blocoPais"); });
 $("#irCadastro").addEventListener("click",function(){ mostrarBloco("#blocoCadastro"); });
 
+/* Última resposta da Área dos Pais: fica guardada pra o tempo
+   decorrido ("está na sala há...") andar sozinho a cada minuto,
+   sem a família precisar consultar de novo. */
+var paisUltimo=null, paisTimer=null;
+function pintarPais(){
+  if(!paisUltimo) return;
+  var r=paisUltimo, caixa=$("#paisResultado");
+  if(!caixa) return;
+  var meio;
+  if(r.naSala){
+    meio='<p style="font-weight:900;color:var(--verde);font-size:1.1rem">Entrou às '+horaBR(r.entrada)+' · está na sala há '+
+      fmtDecorrido(Date.now()-new Date(r.entrada).getTime())+' 💛</p>';
+  } else {
+    meio='<p style="font-weight:900;color:var(--roxo);font-size:1.1rem">Já foi entregue às '+horaBR(r.saida)+
+      ' · ficou '+fmtDecorrido(new Date(r.saida).getTime()-new Date(r.entrada).getTime())+' na sala.</p>';
+  }
+  caixa.innerHTML='<div class="cartao" style="margin-top:12px;text-align:left"><h3>🧒 '+esc(r.primeiroNome)+'</h3>'+
+    '<p class="desc">Turma: <b>'+esc(r.turma)+'</b> · '+esc(r.culto)+'</p>'+meio+'</div>';
+}
 $("#paisConsultar").addEventListener("click",function(){
   var codigo=$("#paisCodigo").value.trim().toUpperCase(), nome=$("#paisNome").value.trim();
   var caixa=$("#paisResultado");
+  paisUltimo=null;
+  if(paisTimer){ clearInterval(paisTimer); paisTimer=null; }
   if(!codigo||!nome){ caixa.innerHTML='<div class="alerta">Preencha o código do recibo e o primeiro nome da criança.</div>'; return; }
   caixa.innerHTML='<p class="mut">Procurando...</p>';
   postNuvem({acao:"pais-consulta",codigo:codigo,nome:nome}).then(function(r){
     if(r && r.achou){
-      caixa.innerHTML='<div class="cartao" style="margin-top:12px;text-align:left"><h3>🧒 '+esc(r.primeiroNome)+'</h3>'+
-        '<p class="desc">Turma: <b>'+esc(r.turma)+'</b> · '+esc(r.culto)+'</p>'+
-        (r.naSala
-          ? '<p style="font-weight:900;color:var(--verde);font-size:1.1rem">Está na sala desde '+horaBR(r.entrada)+' 💛</p>'
-          : '<p style="font-weight:900;color:var(--roxo);font-size:1.1rem">Já foi entregue às '+horaBR(r.saida)+'.</p>')+'</div>';
+      paisUltimo=r;
+      pintarPais();
+      if(r.naSala) paisTimer=setInterval(pintarPais,60000);
     } else if(r && r.travado){
       caixa.innerHTML='<div class="alerta">Muitas tentativas com este código. Aguarde alguns minutos e confira o recibo.</div>';
     } else {
@@ -784,10 +840,12 @@ function telaInicio(){
     '<div class="linha"><button class="btn btn-turquesa" id="iniTelao">📺 Modo telão da recepção</button>'+
     '<button class="btn btn-linha" id="iniAtualizar">↻ Atualizar dados</button></div></div>';
 
+  var iniSessao=""; abertas.forEach(function(k){ if(k.entrada && (!iniSessao || String(k.entrada)<iniSessao)) iniSessao=String(k.entrada); });
   html+='<div class="cartao"><h3>🏫 Salas agora</h3>';
   if(!abertas.length) html+='<p class="desc">Nenhuma criança na sala neste momento.</p>';
   else html+='<div class="linha">'+Object.keys(salas).map(function(t){
-    var p=parTurma(t); return '<span class="etiqueta" style="background:'+p[0]+';color:'+p[1]+';font-size:.95rem;padding:8px 14px">'+esc(t)+': '+salas[t]+'</span>'; }).join("")+'</div>';
+    var p=parTurma(t); return '<span class="etiqueta" style="background:'+p[0]+';color:'+p[1]+';font-size:.95rem;padding:8px 14px">'+esc(t)+': '+salas[t]+'</span>'; }).join("")+'</div>'+
+    (iniSessao && horaBR(iniSessao)? '<p class="mut" style="margin-top:8px">Aula começou às '+horaBR(iniSessao)+'</p>' : '');
   html+='</div>';
 
   if(aniv.length){
@@ -824,9 +882,27 @@ function telaInicio(){
           '<button class="btn-peq btn-roxo" data-senha="'+n+'">Definir senha</button></div>';
       }).join("")+'</div>';
   }
+
+  if(estado.auth.nivel==="pastor"||estado.auth.nivel==="coordenacao"){
+    var durAtual=Number(d.duracaoMin)>0? Number(d.duracaoMin):90;
+    html+='<div class="cartao"><h3>⏱ Duração do culto infantil</h3>'+
+      '<p class="desc">É o tempo que o telão da recepção conta pra trás, do primeiro check-in até a hora de buscar as crianças. Vale pra todos os cultos — ajuste quando um culto for mais curto ou mais longo.</p>'+
+      '<div class="linha"><input id="durMin" type="number" min="15" max="240" step="5" value="'+durAtual+'" style="max-width:130px">'+
+      '<span class="mut">minutos</span>'+
+      '<button class="btn btn-roxo" id="durSalvar">Salvar duração</button></div></div>';
+  }
   $("#conteudo").innerHTML=html;
 
   $("#iniTelao").addEventListener("click",abrirTelao);
+  var durBtn=$("#durSalvar");
+  if(durBtn) durBtn.addEventListener("click",function(){
+    var n=Number(($("#durMin")||{}).value);
+    if(!(n>=15&&n<=240)){ toast("A duração precisa ser entre 15 e 240 minutos."); return; }
+    chamar({acao:"duracao-definir",minutos:n},{fila:false}).then(function(r){
+      if(r&&r.ok){ toast("Duração salva: "+n+" min."); recarregar(); }
+      else toast((r&&r.erro)||"Não deu pra salvar a duração agora.");
+    }).catch(function(){ toast("Sem conexão agora."); });
+  });
   $("#iniAtualizar").addEventListener("click",function(){ toast("Atualizando..."); recarregar(); });
   document.querySelectorAll("[data-confirma]").forEach(function(b){
     b.addEventListener("click",function(){
@@ -1406,18 +1482,38 @@ function formMentoria(m, tipo){
 }
 
 /* ================= TELÃO ================= */
-var telaoTimer=null, relogioTimer=null;
+var telaoTimer=null, relogioTimer=null, sessaoTimer=null;
+var telaoSessao={ inicio:null, dur:90 };
+/* Pinta a contagem regressiva a partir do relógio LOCAL (sem
+   chamar a nuvem): inicioSessao + duração − agora. Com a nuvem
+   antiga (v2, sem inicioSessao) cai pro "Aguardando o início",
+   sem erro — a regressiva acende sozinha quando a v3 entrar. */
+function pintarTelaoTempo(){
+  var info=telaoTempoInfo(telaoSessao.inicio, telaoSessao.dur, Date.now());
+  var el=$("#telaoTempo"), rot=$("#telaoSessaoRotulo");
+  if(!el||!rot) return;
+  el.textContent=info.texto;
+  el.classList.toggle("encerrado", info.estado==="encerrado");
+  rot.textContent= info.estado==="contando" ? "⏱ Para o fim da aula"
+    : info.estado==="encerrado" ? "🔔 Tempo encerrado — hora de buscar as crianças"
+    : "⏱ Tempo da aula";
+}
 function abrirTelao(){
   $("#telao").classList.remove("oculto");
+  telaoSessao={ inicio:null, dur:90 };
+  pintarTelaoTempo();
   function relogio(){
     var a=new Date();
     $("#telaoRelogio").textContent=String(a.getHours()).padStart(2,"0")+":"+String(a.getMinutes()).padStart(2,"0");
     $("#telaoData").textContent=a.toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
   }
   relogio(); relogioTimer=setInterval(relogio,10000);
+  sessaoTimer=setInterval(pintarTelaoTempo,1000);
   function atualizar(){
     chamar({acao:"telao"},null).then(function(r){
       if(!r.ok) return;
+      telaoSessao={ inicio:r.inicioSessao||null, dur:r.duracaoMin||90 };
+      pintarTelaoTempo();
       $("#telaoSalas").innerHTML=Object.keys(r.salas).map(function(t){
         return '<div class="sala" style="--cor-turma:'+parTurma(t)[0]+'"><span>'+esc(t)+'</span><b>'+r.salas[t]+'</b><span>na sala</span></div>';
       }).join("");
@@ -1432,6 +1528,7 @@ $("#sairTelao").addEventListener("click",function(){
   $("#telao").classList.add("oculto");
   if(telaoTimer) clearInterval(telaoTimer);
   if(relogioTimer) clearInterval(relogioTimer);
+  if(sessaoTimer) clearInterval(sessaoTimer);
 });
 
 /* ================= PARTIDA ================= */

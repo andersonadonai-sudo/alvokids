@@ -25,7 +25,7 @@ h1,h2,h3,.baloo{font-family:'Baloo 2','Nunito',sans-serif}
 button{font-family:inherit;cursor:pointer}
 input,select,textarea{font-family:inherit;font-size:1rem;color:var(--roxo-texto);
   background:#fff;border:2px solid var(--borda);border-radius:14px;padding:11px 13px;width:100%}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--roxo)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--turquesa);box-shadow:0 0 0 3px rgba(0,179,176,.18)}
 label{font-weight:800;font-size:.86rem;color:var(--suave);display:block;margin:12px 0 5px}
 .oculto{display:none!important}
 
@@ -220,6 +220,69 @@ details.material pre{white-space:pre-wrap;font-family:inherit;font-size:.95rem;m
 #telao .prox b{color:var(--amarelo)}
 #sairTelao{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.14);color:#fff;border:none;border-radius:999px;padding:10px 18px;font-weight:900}
 
+/* ---------- padrão visual interno (mesmo vocabulário da capa) ---------- */
+.btn,.btn-peq{transition:transform .15s ease,filter .15s ease,box-shadow .15s ease,background .15s ease}
+.btn:hover,.btn-peq:hover{transform:translateY(-1px);filter:brightness(1.05)}
+.btn:active,.btn-peq:active{transform:translateY(0)}
+.btn:focus-visible,.btn-peq:focus-visible{outline:3px solid var(--amarelo);outline-offset:2px}
+.btn-peq{padding:9px 16px;font-size:.88rem;box-shadow:0 4px 12px rgba(58,43,77,.10)}
+.btn-acao{padding:12px 22px;font-size:.98rem;box-shadow:0 8px 18px rgba(58,43,77,.20)}
+.btn-confirmar{background:var(--verde);color:#fff}
+.btn-aprovar{background:var(--verde);color:#fff;padding:11px 20px;font-size:.92rem}
+.btn-recusar{background:#fff;color:#B3232C;border:2px solid #ffb3b9;box-shadow:none}
+.btn-perigo{background:#FFE3E5;color:#B3232C}
+.btn-anexo{background:#00A19E;color:#fff;text-decoration:none;display:inline-block}
+.avatar{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;
+  font-family:'Baloo 2',sans-serif;font-weight:800;font-size:1.05rem;margin-right:9px;vertical-align:middle;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 4px 10px rgba(58,43,77,.18)}
+.avatar-peq{width:30px;height:30px;font-size:.85rem;margin-right:7px}
+.cartao{transition:transform .15s ease,box-shadow .15s ease;animation:entraSuave .35s ease both}
+.cartao:hover{transform:translateY(-2px)}
+@keyframes entraSuave{from{opacity:.35}to{opacity:1}}
+main .cartao:nth-child(2){animation-delay:.04s} main .cartao:nth-child(3){animation-delay:.08s}
+main .cartao:nth-child(4){animation-delay:.12s} main .cartao:nth-child(5){animation-delay:.16s}
+main .cartao:nth-child(n+6){animation-delay:.2s}
+.cartao-cab{border-top:7px solid var(--cor-cab,var(--roxo))}
+.cartao-cab h2{font-size:1.45rem}
+.boas-vindas{background:linear-gradient(135deg,#5E3883,#7A4CA8);color:#fff}
+.boas-vindas h2{color:#fff}
+.boas-vindas .desc{color:#E9DFF7}
+.boas-vindas .btn-linha{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.45)}
+.cartao-turma{border-top:7px solid var(--cor-turma,#7A4CA8)}
+.cartao-escala{border-top:7px solid var(--cor-escala,#5E3883)}
+.cartao-grupo{border-top:7px solid var(--cor-grupo,#5E3883)}
+.cartao-plano{border-left:7px solid var(--cor-turma,#7A4CA8)}
+.cartao-ment{border-top:7px solid var(--cor-ment,#5E3883)}
+.cartao-fila{border:3px solid var(--amarelo);background:#FFF9E6}
+.item{transition:transform .15s ease,box-shadow .15s ease;background:#fff}
+.item:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(58,43,77,.10)}
+.item-turma{border-left:6px solid var(--cor-turma,#7A4CA8)}
+.item-ment{border-left:6px solid var(--cor-ment,#5E3883)}
+#topo{background:#fff;border-bottom:3px solid var(--roxo)}
+#sair{transition:background .15s ease,color .15s ease}
+#sair:hover{background:var(--roxo);color:#fff}
+#abas{box-shadow:0 -6px 18px rgba(58,43,77,.08)}
+#abas button i{font-size:1.55rem;line-height:1.15}
+#abas button{transition:background .15s ease,color .15s ease,transform .15s ease}
+#abas button:hover{transform:translateY(-1px)}
+#abas button.ativa{color:#fff;background:var(--roxo);box-shadow:0 6px 14px rgba(58,43,77,.25)}
+#abas button[data-aba="inicio"].ativa{background:#5E3883}
+#abas button[data-aba="criancas"].ativa{background:#00A19E}
+#abas button[data-aba="escalas"].ativa{background:#FEB800;color:#4A2A68}
+#abas button[data-aba="equipe"].ativa{background:#F0444F}
+#abas button[data-aba="planejar"].ativa{background:#7A4CA8}
+#abas button[data-aba="mentoria"].ativa{background:#F0444F}
+.modal{border-top:8px solid var(--roxo);box-shadow:0 -12px 34px rgba(58,43,77,.3)}
+#blocoPais,#blocoCadastro{background:#fff;border-radius:var(--raio);box-shadow:var(--sombra);padding:24px 20px}
+#blocoPais{border-top:7px solid var(--turquesa)}
+#blocoCadastro{border-top:7px solid var(--coral)}
+#telao .sala{border-top:8px solid var(--cor-turma,#7A4CA8)}
+.atividades .et-roxo{background:var(--roxo);color:#fff}
+.atividades .et-turquesa{background:#00A19E;color:#fff}
+.atividades .et-amarelo{background:var(--amarelo);color:#4A2A68}
+.atividades .et-coral{background:var(--coral);color:#fff}
+details.material{border-color:#9ADCDB}
+
 /* impressão: só a área de impressão */
 #impressao{display:none}
 @media print{
@@ -407,6 +470,15 @@ var ROTULO = { pastor:"Pastor(a)", coordenacao:"Coordenação", equipe:"Equipe",
 var COR_NIVEL = { pastor:"#5E3883", coordenacao:"#00B3B0", equipe:"#FEB800", mentora:"#FE4B56", professor:"#7A4CA8" };
 var FUNDO_NIVEL = { pastor:["#5E3883","#4A2A68"], coordenacao:["#00A19E","#007A77"], equipe:["#FEB800","#F5A300"], mentora:["#F0444F","#DE3541"], professor:["#7A4CA8","#5E3883"] };
 var ICONE_NIVEL = { pastor:"✝️", coordenacao:"🧭", equipe:"🤝", mentora:"💛", professor:"🎨" };
+/* Mapa turma -> [fundo, texto]: a cor de cada turma é a MESMA em todo o sistema
+   (cartões de criança, check-in, salas agora, aniversariantes, telão). */
+var COR_TURMA = { "Berçário":["#FE4B56","#fff"], "Maternal":["#FEB800","#4A2A68"], "Jardim":["#1F9D66","#fff"], "Primários":["#00A19E","#fff"], "Juniores":["#5E3883","#fff"] };
+function parTurma(t){ return COR_TURMA[t]||["#7A4CA8","#fff"]; }
+function inicial(nome){ var n=String(nome||"?").trim(); return n? n.charAt(0).toUpperCase() : "?"; }
+function avatarTurma(nome,t,peq){ var p=parTurma(t); return '<span class="avatar'+(peq?" avatar-peq":"")+'" style="background:'+p[0]+';color:'+p[1]+'">'+esc(inicial(nome))+'</span>'; }
+function chipTurma(t){ var p=parTurma(t); return '<span class="etiqueta" style="background:'+p[0]+';color:'+p[1]+'">'+esc(t)+'</span>'; }
+function corPorTexto(s){ var pal=["#5E3883","#00A19E","#F0444F","#F5A300","#1F9D66","#7A4CA8"]; var h=0; s=String(s||""); for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return pal[h%pal.length]; }
+function avatarCor(nome,cor,fg){ return '<span class="avatar avatar-peq" style="background:'+cor+';color:'+(fg||"#fff")+'">'+esc(inicial(nome))+'</span>'; }
 
 var estado = { auth:null, dados:null, niveis:{}, turmas:[], aba:"inicio" };
 
@@ -707,7 +779,7 @@ function telaInicio(){
     .sort(function(a,b){ return a.data<b.data?-1:1; });
   var salas={}; abertas.forEach(function(k){ var c=criancaPorId(k.criancaId); if(c) salas[c.turma]=(salas[c.turma]||0)+1; });
 
-  var html='<div class="cartao"><h2>Olá, '+esc(ROTULO[estado.auth.nivel])+'! 👋</h2>'+
+  var html='<div class="cartao boas-vindas"><h2>Olá, '+esc(ROTULO[estado.auth.nivel])+'! 👋</h2>'+
     '<p class="desc">Hoje é '+dataBR(hoje)+'. Que o Senhor abençoe o nosso cuidado com cada criança.</p>'+
     '<div class="linha"><button class="btn btn-turquesa" id="iniTelao">📺 Modo telão da recepção</button>'+
     '<button class="btn btn-linha" id="iniAtualizar">↻ Atualizar dados</button></div></div>';
@@ -715,12 +787,12 @@ function telaInicio(){
   html+='<div class="cartao"><h3>🏫 Salas agora</h3>';
   if(!abertas.length) html+='<p class="desc">Nenhuma criança na sala neste momento.</p>';
   else html+='<div class="linha">'+Object.keys(salas).map(function(t){
-    return '<span class="etiqueta et-roxo" style="font-size:.95rem;padding:8px 14px">'+esc(t)+': '+salas[t]+'</span>'; }).join("")+'</div>';
+    var p=parTurma(t); return '<span class="etiqueta" style="background:'+p[0]+';color:'+p[1]+';font-size:.95rem;padding:8px 14px">'+esc(t)+': '+salas[t]+'</span>'; }).join("")+'</div>';
   html+='</div>';
 
   if(aniv.length){
     html+='<div class="cartao"><h3>🎂 Aniversariantes da semana</h3>'+aniv.map(function(a){
-      return '<div class="item"><span class="nome-crianca">'+esc(a.c.nome)+'</span> '+
+      return '<div class="item item-turma" style="--cor-turma:'+parTurma(a.c.turma)[0]+'">'+avatarTurma(a.c.nome,a.c.turma,1)+'<span class="nome-crianca">'+esc(a.c.nome)+'</span> '+
         (a.quando===hoje? '<span class="etiqueta et-coral">É hoje! 🎉</span>' : '<span class="etiqueta et-amarelo">'+dataBR(a.quando)+'</span>')+
         '<div class="mut">'+esc(a.c.turma)+(a.idade!=null? ' · faz '+a.idade+' anos' : '')+'</div></div>';
     }).join("")+'</div>';
@@ -728,7 +800,7 @@ function telaInicio(){
 
   if(volta.length){
     html+='<div class="cartao"><h3>💛 Acolher quem já visitou</h3><p class="desc">Visitante que voltou é presente de Deus — receba pelo nome!</p>'+
-      volta.map(function(v){ return '<div class="item"><span class="nome-crianca">'+esc(v.c.nome)+'</span> <span class="etiqueta et-turquesa">já veio '+v.vezes+'x</span><div class="mut">'+esc(v.c.turma)+'</div></div>'; }).join("")+'</div>';
+      volta.map(function(v){ return '<div class="item item-turma" style="--cor-turma:'+parTurma(v.c.turma)[0]+'">'+avatarTurma(v.c.nome,v.c.turma,1)+'<span class="nome-crianca">'+esc(v.c.nome)+'</span> <span class="etiqueta et-turquesa">já veio '+v.vezes+'x</span><div class="mut">'+esc(v.c.turma)+'</div></div>'; }).join("")+'</div>';
   }
 
   html+='<div class="cartao"><h3>📅 Mural da semana</h3>';
@@ -740,7 +812,7 @@ function telaInicio(){
         return '<div class="linha" style="margin-top:5px"><span class="cresce">'+esc(l.funcao)+' — <b>'+esc(l.nome)+'</b></span>'+
           (l.confirmado? '<span class="etiqueta et-verde">Confirmou ✓</span>'
                        : '<span class="etiqueta et-amarelo">A confirmar</span>')+
-          '<button class="btn-peq btn-linha" data-confirma="'+e.id+'|'+i+'|'+(l.confirmado?"":"sim")+'">'+(l.confirmado?"Desmarcar":"Confirmar")+'</button></div>';
+          '<button class="btn-peq '+(l.confirmado?"btn-linha":"btn-confirmar")+'" data-confirma="'+e.id+'|'+i+'|'+(l.confirmado?"":"sim")+'">'+(l.confirmado?"Desmarcar":"✓ Confirmar presença")+'</button></div>';
       }).join("") : '<div class="mut">Sem ninguém escalado ainda.</div>')+'</div>';
   });
   html+='</div>';
@@ -795,7 +867,7 @@ function telaCriancas(){
     if(filtroCri.busca && norm(c.nome).indexOf(norm(filtroCri.busca))<0) return false;
     return true;
   });
-  var html='<div class="cartao"><h2>🧒 Crianças</h2><p class="desc">'+(d.criancas||[]).length+' cadastrada(s) · '+Object.keys(abertas).length+' na sala agora.</p>'+
+  var html='<div class="cartao cartao-cab" style="--cor-cab:#00A19E"><h2>🧒 Crianças</h2><p class="desc">'+(d.criancas||[]).length+' cadastrada(s) · '+Object.keys(abertas).length+' na sala agora.</p>'+
     '<div class="busca"><input id="buscaCri" placeholder="Buscar pelo nome..." value="'+esc(filtroCri.busca)+'">'+
     '<select id="filtroTurma" class="filtro"><option value="">Todas as turmas</option>'+
     (d.turmas||[]).map(function(t){ return '<option '+(filtroCri.turma===t?"selected":"")+'>'+esc(t)+'</option>'; }).join("")+'</select></div>'+
@@ -806,8 +878,8 @@ function telaCriancas(){
   if(!lista.length) html+='<div class="cartao"><p class="desc">Nenhuma criança por aqui com esse filtro.</p></div>';
   lista.forEach(function(c){
     var k=abertas[c.id];
-    html+='<div class="cartao"><span class="nome-crianca">'+esc(c.nome)+'</span> '+
-      '<span class="etiqueta et-roxo">'+esc(c.turma)+'</span> '+
+    html+='<div class="cartao cartao-turma" style="--cor-turma:'+parTurma(c.turma)[0]+'">'+avatarTurma(c.nome,c.turma)+'<span class="nome-crianca">'+esc(c.nome)+'</span> '+
+      chipTurma(c.turma)+' '+
       (c.visitante==="sim"? '<span class="etiqueta et-turquesa">Visitante</span>' : '')+
       (k? ' <span class="etiqueta et-verde">Na sala desde '+horaBR(k.entrada)+'</span>' : '')+
       '<div class="mut">Responsável: '+esc(c.responsavel||"—")+
@@ -817,8 +889,8 @@ function telaCriancas(){
       (c.alergias && estado.auth.nivel!=="mentora"? '<div class="aviso">⚠️ Alergias/cuidados: '+esc(c.alergias)+(c.cuidados? ' · '+esc(c.cuidados) : '')+'</div>' : '')+
       '<div class="acoes linha" style="margin-top:9px">'+
       (!k
-        ? '<button class="btn-peq" style="background:var(--turquesa);color:#fff" data-checkin="'+c.id+'">Check-in</button>'
-        : '<button class="btn-peq" style="background:var(--coral);color:#fff" data-checkout="'+k.id+'">Check-out</button>'+
+        ? '<button class="btn-peq btn-acao" style="background:var(--turquesa);color:#fff" data-checkin="'+c.id+'">✓ Check-in</button>'
+        : '<button class="btn-peq btn-acao" style="background:var(--coral);color:#fff" data-checkout="'+k.id+'">Check-out</button>'+
           '<button class="btn-peq btn-linha" data-etiqueta="'+k.id+'">🏷️ Etiqueta</button>')+
       (foneReal(c.whatsappResp)? '<a class="btn-peq" style="background:#25D366;color:#fff;text-decoration:none" target="_blank" href="'+waLink(c.whatsappResp,"Olá, "+(c.responsavel||"")+"! Aqui é da equipe do Alvo Kids (AD Alvorada). ")+'">💬 Chamar os pais</a>' : '')+
       (podeEditar("criancas")? '<button class="btn-peq btn-linha" data-editar-cri="'+c.id+'">Editar</button>' : '')+
@@ -945,16 +1017,16 @@ function escalaPorId(id){ var a=null; (estado.dados.escalas||[]).forEach(functio
 function telaEscalas(){
   var d=estado.dados, hoje=hojeStr();
   var lista=(d.escalas||[]).slice().sort(function(a,b){ return a.data<b.data?-1:1; });
-  var html='<div class="cartao"><h2>📅 Escalas</h2><p class="desc">Quem serve, em qual culto. O mural da semana aparece na tela inicial.</p>'+
+  var html='<div class="cartao cartao-cab" style="--cor-cab:#F5A300"><h2>📅 Escalas</h2><p class="desc">Quem serve, em qual culto. O mural da semana aparece na tela inicial.</p>'+
     '<div class="linha">'+(podeEditar("escalas")? '<button class="btn btn-roxo" id="novaEsc">+ Nova escala</button><button class="btn btn-amarelo" id="sugerirEsc">🔄 Sugerir escala (rodízio)</button>' : '')+
     '<button class="btn btn-linha" id="impSemana">🖨️ Escala da semana</button></div></div>';
   if(!lista.length) html+='<div class="cartao"><p class="desc">Nenhuma escala ainda.</p></div>';
-  lista.forEach(function(e){
+  lista.forEach(function(e,idx){
     var linhas=jsonArr(e.linhas);
-    html+='<div class="cartao"><h3>'+dataBR(e.data)+' · '+esc(e.culto)+'</h3>'+
+    html+='<div class="cartao cartao-escala" style="--cor-escala:'+["#5E3883","#00A19E","#F0444F","#F5A300"][idx%4]+'"><h3>'+dataBR(e.data)+' · '+esc(e.culto)+'</h3>'+
       (linhas.length? linhas.map(function(l){
         var m=(d.equipe||[]).filter(function(x){ return String(x.id)===String(l.membroId); })[0];
-        return '<div class="linha" style="margin:5px 0"><span class="cresce">'+esc(l.funcao)+' — <b>'+esc(l.nome)+'</b></span>'+
+        return '<div class="linha" style="margin:5px 0"><span class="cresce">'+avatarCor(l.nome,corPorTexto(l.funcao))+'<span class="etiqueta" style="background:'+corPorTexto(l.funcao)+';color:#fff">'+esc(l.funcao)+'</span> <b>'+esc(l.nome)+'</b></span>'+
           (l.confirmado? '<span class="etiqueta et-verde">Confirmou ✓</span>' : '<span class="etiqueta et-amarelo">A confirmar</span>')+
           (m && foneReal(m.whatsapp)? '<a class="btn-peq" style="background:#25D366;color:#fff;text-decoration:none" target="_blank" href="'+waLink(m.whatsapp,"Olá, "+l.nome+"! 💛 Lembrando da sua escala no Alvo Kids: "+e.culto+" dia "+dataBR(e.data)+", função "+l.funcao+". Qualquer imprevisto, avisa a coordenação. Deus te abençoe!")+'">💬 Lembrar</a>' : '')+
           '</div>';
@@ -1049,16 +1121,17 @@ function imprimirSemana(){
 function membroPorId(id){ var a=null; (estado.dados.equipe||[]).forEach(function(m){ if(String(m.id)===String(id)) a=m; }); return a; }
 function telaEquipe(){
   var d=estado.dados;
-  var html='<div class="cartao"><h2>🤝 Equipe</h2><p class="desc">'+(d.equipe||[]).length+' pessoa(s) servindo no Alvo Kids.</p>'+
+  var html='<div class="cartao cartao-cab" style="--cor-cab:#F0444F"><h2>🤝 Equipe</h2><p class="desc">'+(d.equipe||[]).length+' pessoa(s) servindo no Alvo Kids.</p>'+
     (podeEditar("equipe")? '<button class="btn btn-roxo" id="novoMembro">+ Nova pessoa</button>' : '')+
     (gestao()? ' <button class="btn btn-amarelo" id="verFila">📥 Cadastros aguardando aprovação</button>' : '')+
     '</div><div id="filaBox"></div>';
   var grupos={};
   (d.equipe||[]).forEach(function(m){ (grupos[m.funcao]=grupos[m.funcao]||[]).push(m); });
   Object.keys(grupos).forEach(function(f){
-    html+='<div class="cartao"><h3>'+esc(ROTULO[f]||f)+'</h3>'+grupos[f].map(function(m){
-      return '<div class="item"><span class="nome-crianca" style="font-size:1.02rem">'+esc(m.nome)+'</span>'+
-        (m.turma? ' <span class="etiqueta et-roxo">'+esc(m.turma)+'</span>' : '')+
+    var parF=FUNDO_NIVEL[f]||["#7A4CA8","#7A4CA8"];
+    html+='<div class="cartao cartao-grupo" style="--cor-grupo:'+parF[0]+'"><h3>'+esc(ROTULO[f]||f)+'</h3>'+grupos[f].map(function(m){
+      return '<div class="item">'+avatarCor(m.nome,parF[0],f==="equipe"?"#4A2A68":"#fff")+'<span class="nome-crianca" style="font-size:1.02rem">'+esc(m.nome)+'</span>'+
+        (m.turma? ' '+chipTurma(m.turma) : '')+
         '<div class="mut">'+esc(m.whatsapp||"")+(m.obs? ' · '+esc(m.obs) : '')+'</div>'+
         '<div class="linha" style="margin-top:6px">'+
         (foneReal(m.whatsapp)? '<a class="btn-peq" style="background:#25D366;color:#fff;text-decoration:none" target="_blank" href="'+waLink(m.whatsapp,"Olá, "+m.nome+"! Aqui é do Alvo Kids (AD Alvorada). 💛")+'">💬 WhatsApp</a>' : '')+
@@ -1098,14 +1171,14 @@ function carregarFila(){
     if(!r.ok){ caixa.innerHTML='<div class="cartao"><div class="alerta">'+esc(r.erro||"Não deu.")+'</div></div>'; return; }
     var fila=r.solicitacoes||[];
     if(!fila.length){ caixa.innerHTML='<div class="cartao"><h3>📥 Cadastros aguardando</h3><p class="desc">Ninguém aguardando agora. 🙌</p></div>'; return; }
-    caixa.innerHTML='<div class="cartao"><h3>📥 Cadastros aguardando aprovação ('+fila.length+')</h3>'+
+    caixa.innerHTML='<div class="cartao cartao-fila"><h3>📥 Cadastros aguardando aprovação ('+fila.length+')</h3>'+
       fila.map(function(s){
         return '<div class="item"><span class="nome-crianca" style="font-size:1.02rem">'+esc(s.nome)+'</span>'+
           '<div class="mut">'+esc(ROTULO[s.funcao]||s.funcao)+(s.turma? ' · '+esc(s.turma) : '')+' · '+esc(s.whatsapp)+(s.obs? ' · '+esc(s.obs) : '')+'</div>'+
           '<label>Função ao aprovar</label><select id="apF-'+s.id+'">'+Object.keys(ROTULO).map(function(f){ return '<option value="'+f+'" '+(s.funcao===f?"selected":"")+'>'+ROTULO[f]+'</option>'; }).join("")+'</select>'+
           '<label>Turma (professor(a))</label><select id="apT-'+s.id+'"><option value="">—</option>'+(estado.dados.turmas||[]).map(function(t){ return '<option '+(s.turma===t?"selected":"")+'>'+esc(t)+'</option>'; }).join("")+'</select>'+
-          '<div class="linha" style="margin-top:8px"><button class="btn-peq" style="background:var(--verde);color:#fff" data-aprovar="'+s.id+'">✓ Aprovar</button>'+
-          '<button class="btn-peq" style="background:#FFE3E5;color:#B3232C" data-recusar="'+s.id+'">Recusar</button></div></div>';
+          '<div class="linha" style="margin-top:8px"><button class="btn-peq btn-aprovar" data-aprovar="'+s.id+'">✓ Aprovar</button>'+
+          '<button class="btn-peq btn-recusar" data-recusar="'+s.id+'">Recusar</button></div></div>';
       }).join("")+'</div>';
     caixa.querySelectorAll("[data-aprovar]").forEach(function(b){
       b.addEventListener("click",function(){
@@ -1158,18 +1231,18 @@ function telaPlanejar(){
     if(filtroPlano.busca && norm((p.titulo||"")+" "+(p.versiculo||"")).indexOf(norm(filtroPlano.busca))<0) return false;
     return true;
   }).sort(function(a,b){ return a.data<b.data?1:-1; });
-  var html='<div class="cartao"><h2>🎨 Planejar</h2><p class="desc">A aula pronta: versículo base, materiais e o roteiro passo a passo.</p>'+
+  var html='<div class="cartao cartao-cab" style="--cor-cab:#7A4CA8"><h2>🎨 Planejar</h2><p class="desc">A aula pronta: versículo base, materiais e o roteiro passo a passo.</p>'+
     '<div class="busca"><input id="buscaPlano" placeholder="Buscar aula ou versículo..." value="'+esc(filtroPlano.busca)+'">'+
     '<select id="filtroTurmaPlano" class="filtro"><option value="">Todas</option>'+(d.turmas||[]).map(function(t){ return '<option '+(filtroPlano.turma===t?"selected":"")+'>'+esc(t)+'</option>'; }).join("")+'</select></div>'+
     (podeEditar("planos")? '<button class="btn btn-roxo" id="novoPlano">+ Novo planejamento</button>' : '')+'</div>';
   if(!lista.length) html+='<div class="cartao"><p class="desc">Nenhum planejamento por aqui.</p></div>';
   lista.forEach(function(p){
-    html+='<div class="cartao"><h3>'+esc(p.titulo)+'</h3>'+
+    html+='<div class="cartao cartao-plano" style="--cor-turma:'+(p.turma? parTurma(p.turma)[0] : "#7A4CA8")+'"><h3>'+esc(p.titulo)+'</h3>'+
       '<div class="mut">'+dataBR(p.data)+' · '+esc(p.turma||"Todas as turmas")+(p.versiculo? ' · 📖 '+esc(p.versiculo) : '')+'</div>'+
       '<details class="material"><summary>Ver material da aula</summary>'+
       (p.materiais? '<p><b>Materiais:</b></p><pre>'+esc(p.materiais)+'</pre>' : '')+
       (p.roteiro? '<p><b>Roteiro:</b></p><pre>'+esc(p.roteiro)+'</pre>' : '')+
-      (p.anexoUrl? '<p><a href="'+esc(p.anexoUrl)+'" target="_blank">🔗 '+esc(p.anexoTitulo||"Anexo")+'</a></p>' : '')+
+      (p.anexoUrl? '<p><a class="btn-peq btn-anexo" href="'+esc(p.anexoUrl)+'" target="_blank" rel="noopener">🔗 '+esc(p.anexoTitulo||"Anexo")+'</a></p>' : '')+
       '</details>'+
       (podeEditar("planos")? '<div class="linha" style="margin-top:8px"><button class="btn-peq btn-linha" data-editar-plano="'+p.id+'">Editar</button><button class="btn-peq" style="background:#FFE3E5;color:#B3232C" data-excluir-plano="'+p.id+'">Excluir</button></div>' : '')+
       '</div>';
@@ -1212,17 +1285,18 @@ function formPlano(p){
 function telaMentoria(){
   var d=estado.dados, hoje=hojeStr();
   var itens=d.mentoria||[];
+  var COR_MENT={ material:"#00A19E", treinamento:"#5E3883", foco:"#1F9D66", reuniao:"#F5A300", recado:"#F0444F" };
   function secao(tipo, titulo, emoji){
     var da=itens.filter(function(m){ return m.tipo===tipo; });
     if(!da.length && !podeEditar("mentoria")) return "";
-    var s='<div class="cartao"><h3>'+emoji+' '+titulo+'</h3>';
+    var s='<div class="cartao cartao-ment" style="--cor-ment:'+(COR_MENT[tipo]||"#5E3883")+'"><h3>'+emoji+' '+titulo+'</h3>';
     if(!da.length) s+='<p class="desc">Nada por aqui ainda.</p>';
     da.forEach(function(m){
-      s+='<div class="item"><b>'+esc(m.titulo)+'</b>'+
-        (m.turma? ' <span class="etiqueta et-roxo">'+esc(m.turma)+'</span>' : ' <span class="etiqueta et-turquesa">Todas as turmas</span>')+
+      s+='<div class="item item-ment" style="--cor-ment:'+(COR_MENT[m.tipo]||"#5E3883")+'"><b>'+esc(m.titulo)+'</b>'+
+        (m.turma? ' '+chipTurma(m.turma) : ' <span class="etiqueta et-turquesa">Todas as turmas</span>')+
         '<div class="mut">'+(m.data? dataBR(m.data)+' · ' : '')+esc(m.autor||"")+'</div>'+
         '<pre style="white-space:pre-wrap;font-family:inherit;margin:6px 0 0">'+esc(m.texto)+'</pre>'+
-        (m.anexoUrl? '<div style="margin-top:8px"><a class="btn-peq btn-linha" href="'+esc(m.anexoUrl)+'" target="_blank" rel="noopener">📎 Abrir/Baixar: '+esc(m.anexoNome||"arquivo")+'</a></div>' : '')+
+        (m.anexoUrl? '<div style="margin-top:8px"><a class="btn-peq btn-anexo" href="'+esc(m.anexoUrl)+'" target="_blank" rel="noopener">📎 Abrir/Baixar: '+esc(m.anexoNome||"arquivo")+'</a></div>' : '')+
         (podeEditar("mentoria")? '<div class="linha" style="margin-top:7px"><button class="btn-peq btn-linha" data-editar-ment="'+m.id+'">Editar</button>'+(gestao()? '<button class="btn-peq" style="background:#FFE3E5;color:#B3232C" data-excluir-ment="'+m.id+'">Excluir</button>' : '')+'</div>' : '')+
         '</div>';
     });
@@ -1244,19 +1318,19 @@ function telaMentoria(){
     }).sort(function(a,b){ return a.noMes-b.noMes; });
     freqHtml='<div class="cartao"><h3>📊 Frequência das crianças</h3><p class="desc">Presenças neste mês, pela entrada no check-in. Quem some há 3+ semanas precisa de atenção e carinho.</p>'+
       linhasFreq.map(function(f){
-        return '<div class="item"><span class="nome-crianca" style="font-size:1rem">'+esc(f.c.nome)+'</span> <span class="etiqueta et-roxo">'+esc(f.c.turma)+'</span> '+
+        return '<div class="item item-turma" style="--cor-turma:'+parTurma(f.c.turma)[0]+'">'+avatarTurma(f.c.nome,f.c.turma,1)+'<span class="nome-crianca" style="font-size:1rem">'+esc(f.c.nome)+'</span> '+chipTurma(f.c.turma)+' '+
           '<span class="etiqueta '+(f.noMes? "et-verde":"et-amarelo")+'">'+f.noMes+'x neste mês</span>'+
           (f.atencao? ' <span class="etiqueta et-coral">Precisando de atenção</span>' : '')+
           '<div class="mut">Última presença: '+(f.ultima? dataBR(f.ultima) : "ainda não veio")+'</div></div>';
       }).join("")+'</div>';
   }
-  var atividades='<div class="cartao"><h3>🌱 Atividades do ministério</h3><div class="linha">'+
+  var atividades='<div class="cartao atividades"><h3>🌱 Atividades do ministério</h3><div class="linha">'+
     '<span class="etiqueta et-roxo" style="padding:8px 13px">'+(d.criancas||[]).length+' crianças</span>'+
     '<span class="etiqueta et-turquesa" style="padding:8px 13px">'+(d.equipe||[]).length+' na equipe</span>'+
     '<span class="etiqueta et-amarelo" style="padding:8px 13px">'+(d.escalas||[]).length+' escalas</span>'+
     '<span class="etiqueta et-coral" style="padding:8px 13px">'+itens.length+' itens de mentoria</span></div></div>';
 
-  $("#conteudo").innerHTML='<div class="cartao"><h2>💛 Mentoria do Kids</h2><p class="desc">Cuidado com quem cuida: materiais, formação e o olhar pra cada criança — com inclusão no coração.</p></div>'+
+  $("#conteudo").innerHTML='<div class="cartao cartao-cab" style="--cor-cab:#F0444F"><h2>💛 Mentoria do Kids</h2><p class="desc">Cuidado com quem cuida: materiais, formação e o olhar pra cada criança — com inclusão no coração.</p></div>'+
     atividades+
     secao("material","Materiais de mentoria","📚")+
     secao("treinamento","Treinamento","🎓")+
@@ -1345,7 +1419,7 @@ function abrirTelao(){
     chamar({acao:"telao"},null).then(function(r){
       if(!r.ok) return;
       $("#telaoSalas").innerHTML=Object.keys(r.salas).map(function(t){
-        return '<div class="sala"><span>'+esc(t)+'</span><b>'+r.salas[t]+'</b><span>na sala</span></div>';
+        return '<div class="sala" style="--cor-turma:'+parTurma(t)[0]+'"><span>'+esc(t)+'</span><b>'+r.salas[t]+'</b><span>na sala</span></div>';
       }).join("");
       $("#telaoProx").innerHTML=(r.proximas||[]).map(function(p){
         return '<div class="prox">📅 <b>'+dataBR(p.data)+'</b> · '+esc(p.culto)+' — '+p.escalados+' escalado(s)'+(p.funcoes&&p.funcoes.length? ' · '+esc(p.funcoes.join(", ")) : '')+'</div>';

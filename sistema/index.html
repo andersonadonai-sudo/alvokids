@@ -55,6 +55,20 @@ label{font-weight:800;font-size:.86rem;color:var(--suave);display:block;margin:1
 .nivel.sem-senha{opacity:.45}
 .rodape-entrada{color:var(--suave);font-size:.85rem;font-weight:700;margin-top:20px}
 
+/* ---------- nosso alvo (identidade) ---------- */
+#nossoAlvo{background:var(--cartao);border-radius:var(--raio);box-shadow:var(--sombra);
+  padding:20px 18px;margin:26px 0 6px;text-align:left}
+#nossoAlvo h2{color:var(--roxo);font-size:1.45rem;margin:0 0 4px;text-align:center}
+#nossoAlvo .frase{color:var(--suave);font-weight:700;text-align:center;margin:0 0 14px;font-size:.95rem}
+#nossoAlvo h3{color:var(--roxo);font-size:1.02rem;margin:15px 0 3px}
+#nossoAlvo p{margin:0 0 6px;font-weight:600;color:var(--roxo-texto);font-size:.95rem;line-height:1.5}
+#nossoAlvo .ak{background:var(--fundo);border:2px solid var(--borda);border-radius:16px;padding:13px 14px;margin:0 0 6px}
+#nossoAlvo .ak b{color:var(--roxo)}
+#nossoAlvo .valores{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 2px}
+#nossoAlvo .cores{display:grid;gap:7px;margin:6px 0 2px}
+#nossoAlvo .cor{display:flex;gap:9px;align-items:flex-start;font-weight:600;font-size:.93rem;line-height:1.45}
+#nossoAlvo .cor i{width:18px;height:18px;border-radius:6px;flex:none;margin-top:2px;font-style:normal}
+
 /* ---------- estrutura do app ---------- */
 #topo{position:sticky;top:0;z-index:30;background:rgba(245,240,250,.94);backdrop-filter:blur(6px);
   border-bottom:2px solid var(--borda);padding:9px 14px;display:flex;align-items:center;gap:10px}
@@ -190,6 +204,43 @@ details.material pre{white-space:pre-wrap;font-family:inherit;font-size:.95rem;m
     <button class="btn btn-linha btn-bloco" id="irPais">👨‍👩‍👧 Sou pai/mãe — acompanhar minha criança</button>
     <button class="btn btn-linha btn-bloco" id="irCadastro">✏️ Quero me cadastrar na equipe</button>
     <p class="rodape-entrada">“Ensina a criança no caminho em que deve andar...” — Provérbios 22:6</p>
+  </div>
+
+  <!-- ======================= NOSSO ALVO (identidade oficial) ======================= -->
+  <div id="nossoAlvo">
+    <h2>🎯 Nosso Alvo</h2>
+    <p class="frase">Ministério Infantil da Assembleia de Deus Alvorada — Mantena</p>
+
+    <div class="ak">
+      <p><b>O que significa o “AK”?</b> O monograma do Alvo Kids junta as letras <b>A</b> e <b>K</b> no formato de uma <b>peça de quebra-cabeça</b>: cada criança é uma parte essencial do Corpo de Cristo — juntas, elas formam o todo com propósito. A peça de quebra-cabeça também foi pensada para atender as <b>crianças com autismo</b>, reforçando a inclusão e a sensibilidade no cuidado. E o nome carrega a nossa direção: <b>“alvo”</b> é foco, direção e propósito espiritual; <b>“kids”</b> é a linguagem moderna, acessível e conectada com a infância. Assim como a alvorada marca o nascer de um novo dia, o Alvo Kids representa o despertar de uma nova geração para o Reino de Deus.</p>
+    </div>
+
+    <h3>Propósito</h3>
+    <p>Conduzir as crianças a viverem o centro da vontade de Deus.</p>
+
+    <h3>Visão</h3>
+    <p>Formar uma geração firmada em princípios bíblicos desde a infância.</p>
+
+    <h3>Missão</h3>
+    <p>Ensinar, discipular e despertar dons nas crianças, para que cresçam como futuros adoradores, missionários, pastores e servos de Cristo. <i>“Instrui a criança no caminho em que deve andar, e até quando for velho não se desviará dele.”</i> (Provérbios 22:6)</p>
+
+    <h3>Valores</h3>
+    <div class="valores">
+      <span class="etiqueta et-coral">Amor</span>
+      <span class="etiqueta et-turquesa">Ensino</span>
+      <span class="etiqueta et-amarelo">Criatividade</span>
+      <span class="etiqueta et-roxo">Unidade</span>
+      <span class="etiqueta et-verde">Discipulado</span>
+    </div>
+
+    <h3>Nossas cores</h3>
+    <div class="cores">
+      <div class="cor"><i style="background:var(--amarelo)"></i><span><b>Amarelo</b> — luz, energia e alegria: remete à alvorada.</span></div>
+      <div class="cor"><i style="background:var(--turquesa)"></i><span><b>Turquesa</b> — criatividade, paz e crescimento.</span></div>
+      <div class="cor"><i style="background:var(--roxo)"></i><span><b>Roxo</b> — espiritualidade, nobreza e identidade cristã.</span></div>
+      <div class="cor"><i style="background:var(--coral)"></i><span><b>Vermelho coral</b> — amor, calor humano e atenção.</span></div>
+    </div>
+    <p style="margin-top:10px">Bolhas, pontos e estrelas completam a nossa identidade: criatividade, imaginação e diversidade — porque cada criança é única e essencial.</p>
   </div>
 </section>
 
@@ -1048,6 +1099,7 @@ function telaMentoria(){
         (m.turma? ' <span class="etiqueta et-roxo">'+esc(m.turma)+'</span>' : ' <span class="etiqueta et-turquesa">Todas as turmas</span>')+
         '<div class="mut">'+(m.data? dataBR(m.data)+' · ' : '')+esc(m.autor||"")+'</div>'+
         '<pre style="white-space:pre-wrap;font-family:inherit;margin:6px 0 0">'+esc(m.texto)+'</pre>'+
+        (m.anexoUrl? '<div style="margin-top:8px"><a class="btn-peq btn-linha" href="'+esc(m.anexoUrl)+'" target="_blank" rel="noopener">📎 Abrir/Baixar: '+esc(m.anexoNome||"arquivo")+'</a></div>' : '')+
         (podeEditar("mentoria")? '<div class="linha" style="margin-top:7px"><button class="btn-peq btn-linha" data-editar-ment="'+m.id+'">Editar</button>'+(gestao()? '<button class="btn-peq" style="background:#FFE3E5;color:#B3232C" data-excluir-ment="'+m.id+'">Excluir</button>' : '')+'</div>' : '')+
         '</div>';
     });
@@ -1096,24 +1148,63 @@ function telaMentoria(){
   }); });
   document.querySelectorAll("[data-excluir-ment]").forEach(function(b){ b.addEventListener("click",function(){ excluirRegistro("mentoria",b.getAttribute("data-excluir-ment"),function(){ irPara("mentoria"); }); }); });
 }
+var ANEXO_MAX_TELA = 10*1024*1024;
+function enviarAnexoMentoria(itemId, arquivo, fim){
+  var leitor=new FileReader();
+  leitor.onload=function(){
+    var base64=String(leitor.result||"").split(",")[1]||"";
+    chamar({acao:"mentoria-anexo", mentoriaId:itemId, nome:arquivo.name, tipo:arquivo.type, base64:base64},null)
+      .then(function(r){
+        if(r && r.ok) toast("Arquivo anexado! 📎");
+        else toast((r&&r.erro)||"O arquivo não subiu. Edite o item e tente anexar de novo.");
+        fim();
+      })
+      .catch(function(){ toast("Sem internet: o texto foi salvo, mas o arquivo não subiu. Edite o item e anexe de novo quando voltar a conexão."); fim(); });
+  };
+  leitor.onerror=function(){ toast("Não deu pra ler o arquivo neste aparelho."); fim(); };
+  leitor.readAsDataURL(arquivo);
+}
 function formMentoria(m, tipo){
   var d=estado.dados, novo=!m;
   m=m||{ tipo:tipo, titulo:"", texto:"", turma:"", data:hojeStr(), autor:ROTULO[estado.auth.nivel] };
   var tipos={ material:"Material", treinamento:"Treinamento", foco:"Foco/Inclusão", reuniao:"Reunião", recado:"Recado" };
+  var comAnexo = (tipo==="material"||tipo==="treinamento");
+  var anexoHtml = !comAnexo? "" :
+    '<label>Arquivo (PDF, slides, Word ou imagem — até 10 MB)</label>'+
+    (m.anexoUrl? '<div class="linha" style="margin:4px 0 8px"><a class="btn-peq btn-linha" href="'+esc(m.anexoUrl)+'" target="_blank" rel="noopener">📎 '+esc(m.anexoNome||"arquivo")+'</a>'+
+      (gestao()? ' <button class="btn-peq" type="button" id="fmTiraAnexo" style="background:#FFE3E5;color:#B3232C">Remover arquivo</button>' : '')+'</div>' : '')+
+    '<input id="fmArquivo" type="file" accept=".pdf,.doc,.docx,.ppt,.pptx,.png,.jpg,.jpeg,.gif,.webp">'+
+    '<p class="mut" style="margin:4px 0 0">Escolher um arquivo novo substitui o atual. O arquivo sobe na hora de salvar e precisa de internet (não fica na fila offline).</p>';
   abrirModal('<h2>'+(novo?"Novo item":"Editar item")+' — '+tipos[tipo]+'</h2>'+
     '<label>Título</label><input id="fmTitulo" value="'+esc(m.titulo)+'">'+
     '<label>Texto</label><textarea id="fmTexto" rows="7">'+esc(m.texto)+'</textarea>'+
     (tipo==="recado"? '<label>Recado para</label><select id="fmTurma"><option value="">Todas as turmas</option>'+(d.turmas||[]).map(function(t){ return '<option '+(m.turma===t?"selected":"")+'>'+esc(t)+'</option>'; }).join("")+'</select>' : '<input type="hidden" id="fmTurma" value="">')+
     '<label>Data</label><input id="fmData" type="date" value="'+esc(m.data||hojeStr())+'">'+
+    anexoHtml+
     '<div id="fmErro2"></div>'+
     '<button class="btn btn-roxo btn-bloco" id="fmSalvar2">Salvar</button>'+
     '<button class="btn btn-linha btn-bloco" data-fechar>Cancelar</button>');
+  var tira=$("#fmTiraAnexo");
+  if(tira) tira.addEventListener("click",function(){
+    if(!confirm("Remover o arquivo anexado? Ele é apagado da pasta do Drive.")) return;
+    chamar({acao:"mentoria-anexo-remover", mentoriaId:m.id},null).then(function(r){
+      if(r && r.ok){ toast("Arquivo removido."); fecharModal(); recarregar(); }
+      else toast((r&&r.erro)||"Não deu pra remover.");
+    }).catch(function(){ toast("Sem internet agora. Tente de novo em instantes."); });
+  });
   $("#fmSalvar2").addEventListener("click",function(){
     var titulo=$("#fmTitulo").value.trim();
     if(!titulo){ $("#fmErro2").innerHTML='<div class="alerta">Dê um título.</div>'; return; }
+    var campoArq=$("#fmArquivo"), arquivo=(campoArq && campoArq.files && campoArq.files[0])? campoArq.files[0] : null;
+    if(arquivo && arquivo.size>ANEXO_MAX_TELA){ $("#fmErro2").innerHTML='<div class="alerta">Arquivo grande demais: o limite é 10 MB.</div>'; return; }
     var reg={ id:m.id||idNovo("me"), tipo:tipo, titulo:titulo, texto:$("#fmTexto").value,
-      turma:$("#fmTurma").value, data:$("#fmData").value, autor:m.autor||ROTULO[estado.auth.nivel], atualizado:new Date().toISOString() };
-    fecharModal(); salvarColecao("mentoria",[reg],function(){ irPara("mentoria"); });
+      turma:$("#fmTurma").value, data:$("#fmData").value, autor:m.autor||ROTULO[estado.auth.nivel], atualizado:new Date().toISOString(),
+      anexoNome:m.anexoNome||"", anexoTipo:m.anexoTipo||"", anexoId:m.anexoId||"", anexoUrl:m.anexoUrl||"" };
+    fecharModal();
+    salvarColecao("mentoria",[reg],function(){
+      if(arquivo) enviarAnexoMentoria(reg.id, arquivo, function(){ recarregar(); irPara("mentoria"); });
+      else irPara("mentoria");
+    });
   });
 }
 

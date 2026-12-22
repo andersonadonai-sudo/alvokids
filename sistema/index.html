@@ -28,15 +28,15 @@ label{font-weight:800;font-size:.86rem;color:var(--suave);display:block;margin:1
 .oculto{display:none!important}
 
 /* ---------- entrada / boas-vindas ---------- */
-#entrada{max-width:1160px;margin:0 auto;padding:26px 18px 10px;text-align:center;position:relative;overflow:hidden}
-#entrada .logo{width:min(240px,64vw);margin:6px auto 4px;display:block}
-#entrada h1{font-size:clamp(1.9rem,6vw,2.6rem);color:var(--roxo);margin:10px 0 4px;line-height:1.08}
-#entrada .sub{color:var(--suave);font-size:1.06rem;font-weight:600;margin:0 0 18px}
-.cartoes-cor{display:flex;gap:8px;justify-content:center;margin:14px 0 20px}
-.cartoes-cor span{width:16px;height:16px;border-radius:50%}
-.minis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:0 0 22px}
-.mini{background:var(--cartao);border-radius:16px;box-shadow:var(--sombra);padding:12px 6px;font-weight:800;font-size:.8rem;color:var(--roxo)}
-.mini i{font-style:normal;font-size:1.35rem;display:block;margin-bottom:4px}
+#entrada{max-width:1160px;margin:0 auto;padding:44px 16px 28px;text-align:center;position:relative;overflow:hidden}
+#entrada .logo{width:min(368px,100%);margin:8px auto 20px;display:block}
+#entrada h1{font-size:clamp(1.9rem,6vw,2.6rem);color:var(--roxo);margin:20px 0 12px;line-height:1.15}
+#entrada .sub{color:var(--suave);font-size:1.06rem;font-weight:600;margin:0 auto 30px;line-height:1.65}
+.cartoes-cor{display:flex;gap:12px;justify-content:center;margin:24px 0 30px}
+.cartoes-cor span{width:18px;height:18px;border-radius:50%}
+.minis{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:0 auto 36px}
+.mini{background:var(--cartao);border-radius:16px;box-shadow:var(--sombra);padding:18px 10px;font-weight:800;font-size:.8rem;color:var(--roxo);line-height:1.35}
+.mini i{font-style:normal;font-size:1.35rem;display:block;margin-bottom:7px}
 .btn{display:inline-block;border:none;border-radius:999px;padding:14px 26px;font-weight:900;
   font-size:1.02rem;text-decoration:none;text-align:center}
 .btn-roxo{background:var(--roxo);color:#fff}
@@ -46,14 +46,14 @@ label{font-weight:800;font-size:.86rem;color:var(--suave);display:block;margin:1
 .btn-linha{background:#fff;color:var(--roxo);border:2px solid var(--borda)}
 .btn:disabled{opacity:.5;cursor:default}
 .btn-bloco{display:block;width:100%;margin:8px 0}
-.niveis{display:grid;gap:10px;margin:14px 0}
+.niveis{display:grid;gap:14px;margin:18px 0 8px}
 .nivel{display:flex;align-items:center;gap:13px;background:var(--cartao);border:none;border-radius:18px;
-  box-shadow:var(--sombra);padding:15px 17px;text-align:left;width:100%}
+  box-shadow:var(--sombra);padding:19px 20px;text-align:left;width:100%}
 .nivel .bolha{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:1.4rem;flex:none}
 .nivel b{font-family:'Baloo 2',sans-serif;font-size:1.12rem;color:var(--roxo-texto);display:block}
 .nivel small{color:var(--suave);font-weight:700}
 .nivel.sem-senha{opacity:.45}
-.rodape-entrada{color:var(--suave);font-size:.85rem;font-weight:700;margin-top:20px}
+.rodape-entrada{color:var(--suave);font-size:.85rem;font-weight:700;margin-top:32px;line-height:1.6}
 
 /* ---------- entrada visual: marca d'água, login aberto, galeria ---------- */
 #entrada .marca-ak{position:absolute;top:2px;left:50%;transform:translateX(-50%);
@@ -61,16 +61,17 @@ label{font-weight:800;font-size:.86rem;color:var(--suave);display:block;margin:1
 #entrada>*:not(.marca-ak){position:relative;z-index:1}
 #entrada .sub{max-width:660px;margin-left:auto;margin-right:auto}
 .minis{max-width:720px;margin-left:auto;margin-right:auto}
-.titulo-login{color:var(--roxo);font-size:clamp(1.35rem,3.4vw,1.7rem);margin:22px 0 2px}
-.niveis{margin:12px 0 4px;text-align:left}
-.secundarios{display:grid;gap:9px;margin-top:12px}
+.titulo-login{color:var(--roxo);font-size:clamp(1.35rem,3.4vw,1.7rem);margin:38px 0 10px}
+#blocoNiveis .desc{margin:0 0 20px!important;line-height:1.6}
+.niveis{margin:18px 0 8px;text-align:left}
+.secundarios{display:grid;gap:12px;margin-top:22px}
 .secundarios .btn{margin:0}
 #blocoPais,#blocoCadastro{max-width:560px;margin:0 auto;text-align:left}
 #blocoPais h2,#blocoCadastro h2{text-align:center}
-.galeria-salas{margin:30px 0 4px}
-.galeria-salas h2{color:var(--roxo);font-size:1.5rem;margin:0 0 2px}
-.galeria-salas .frase{color:var(--suave);font-weight:700;margin:0 0 14px;font-size:.95rem}
-.grade-salas{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.galeria-salas{margin:48px 0 10px}
+.galeria-salas h2{color:var(--roxo);font-size:1.5rem;margin:0 0 8px}
+.galeria-salas .frase{color:var(--suave);font-weight:700;margin:0 0 20px;font-size:.95rem;line-height:1.55}
+.grade-salas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
 .grade-salas figure{margin:0;border-radius:18px;overflow:hidden;box-shadow:var(--sombra)}
 .grade-salas img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover;display:block}
 @media(min-width:820px){
@@ -81,12 +82,12 @@ label{font-weight:800;font-size:.86rem;color:var(--suave);display:block;margin:1
 
 /* ---------- nosso alvo (identidade) ---------- */
 #nossoAlvo{background:var(--cartao);border-radius:var(--raio);box-shadow:var(--sombra);
-  padding:20px 18px;margin:26px 0 6px;text-align:left}
-#nossoAlvo h2{color:var(--roxo);font-size:1.45rem;margin:0 0 4px;text-align:center}
-#nossoAlvo .frase{color:var(--suave);font-weight:700;text-align:center;margin:0 0 14px;font-size:.95rem}
-#nossoAlvo h3{color:var(--roxo);font-size:1.02rem;margin:15px 0 3px}
-#nossoAlvo p{margin:0 0 6px;font-weight:600;color:var(--roxo-texto);font-size:.95rem;line-height:1.5}
-#nossoAlvo .ak{background:var(--fundo);border:2px solid var(--borda);border-radius:16px;padding:13px 14px;margin:0 0 6px}
+  padding:30px 26px;margin:42px 0 10px;text-align:left}
+#nossoAlvo h2{color:var(--roxo);font-size:1.45rem;margin:0 0 8px;text-align:center}
+#nossoAlvo .frase{color:var(--suave);font-weight:700;text-align:center;margin:0 0 20px;font-size:.95rem;line-height:1.55}
+#nossoAlvo h3{color:var(--roxo);font-size:1.02rem;margin:22px 0 6px}
+#nossoAlvo p{margin:0 0 10px;font-weight:600;color:var(--roxo-texto);font-size:.95rem;line-height:1.65}
+#nossoAlvo .ak{background:var(--fundo);border:2px solid var(--borda);border-radius:16px;padding:18px 18px;margin:0 0 10px}
 #nossoAlvo .ak b{color:var(--roxo)}
 #nossoAlvo .valores{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 2px}
 #nossoAlvo .cores{display:grid;gap:7px;margin:6px 0 2px}
